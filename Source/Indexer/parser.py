@@ -1,6 +1,16 @@
 from pathlib import Path
 from html.parser import HTMLParser
 import re
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 
 class _UnityHTMLParser(HTMLParser):
@@ -83,18 +93,18 @@ if __name__ == "__main__":
 
     data = parser.parse(test_file)
 
-    print("=" * 60)
+    _dbg("=" * 60)
 
-    print("TITLE")
-    print(data["title"])
+    _dbg("TITLE")
+    _dbg(data["title"])
 
-    print("=" * 60)
+    _dbg("=" * 60)
 
-    print("PARAGRAPH SAYISI :", len(data["paragraphs"]))
+    _dbg("PARAGRAPH SAYISI :", len(data["paragraphs"]))
 
-    print("KOD BLOĞU SAYISI :", len(data["code_blocks"]))
+    _dbg("KOD BLOĞU SAYISI :", len(data["code_blocks"]))
 
-    print("=" * 60)
+    _dbg("=" * 60)
 
     if data["paragraphs"]:
-        print(data["paragraphs"][0])
+        _dbg(data["paragraphs"][0])
