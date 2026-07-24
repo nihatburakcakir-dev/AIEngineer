@@ -1,4 +1,14 @@
 from dataclasses import dataclass
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 
 @dataclass
@@ -16,10 +26,10 @@ class Executor:
 
     def execute(self, command: Command):
 
-        print("=" * 60)
-        print("EXECUTOR")
-        print("=" * 60)
+        _dbg("=" * 60)
+        _dbg("EXECUTOR")
+        _dbg("=" * 60)
 
-        print(command)
+        _dbg(command)
 
-        print("=" * 60)
+        _dbg("=" * 60)
