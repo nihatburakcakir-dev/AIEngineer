@@ -6,6 +6,16 @@ import json
 from pathlib import Path
 import sys
 import traceback
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 try:
     sys.stdout.reconfigure(encoding="utf-8")
@@ -50,7 +60,7 @@ class Handler(BaseHTTPRequestHandler):
     server_version = "AIEngineer/1.0"
 
     def log_message(self, format, *args):
-        print("[HTTP] " + (format % args))
+        logger.info("[HTTP] " + (format % args))
 
     def do_GET(self):
         if self.path == "/health":
@@ -86,10 +96,10 @@ class Handler(BaseHTTPRequestHandler):
                 return
             self._json(404, {"error": "not_found", "message": "Unknown endpoint."})
         except (ProtocolError, ValueError, FileNotFoundError) as error:
-            print("[PLAN REJECTED] " + str(error))
+            _dbg("[PLAN REJECTED] " + str(error))
             self._json(400, {"error": "invalid_request", "message": str(error)})
         except (LocalModelUnavailable, QwenCodeUnavailable, CodexCliUnavailable, AccountProviderUnavailable) as error:
-            print("[MODEL UNAVAILABLE] " + str(error))
+            _dbg("[MODEL UNAVAILABLE] " + str(error))
             self._json(503, {"error": "model_unavailable", "message": str(error)})
         except Exception as error:
             traceback.print_exc()
@@ -190,13 +200,13 @@ def run():
     # A long model inference must not block Control Center health checks or a
     # cancellation/retry request. Request handlers remain local-only.
     server = ThreadingHTTPServer(("127.0.0.1", 8080), Handler)
-    print()
-    print("=" * 60)
-    print("AI ENGINE SERVER")
-    print("=" * 60)
-    print("Listening : http://127.0.0.1:8080")
-    print("Protocol  : " + PROTOCOL)
-    print()
+    _dbg()
+    _dbg("=" * 60)
+    _dbg("AI ENGINE SERVER")
+    _dbg("=" * 60)
+    _dbg("Listening : http://127.0.0.1:8080")
+    _dbg("Protocol  : " + PROTOCOL)
+    _dbg()
     server.serve_forever()
 
 
