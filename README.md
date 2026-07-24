@@ -81,3 +81,5 @@ python -m unittest test_autonomous_change_protocol.py test_package_delivery.py t
 - Complex flattened UI images may be used as backgrounds while editable Unity controls are created separately.
 - Model plans must pass project, API, scene, and asset validation before they run.
 - Qwen Code and Codex account workflows require active CLI sessions.
+\n\n## Yerel kurulum ve büyük modeller\
+Lütfen Docs/MODELS_AND_ENVIRONMENT.md ve Docs/RUN_TESTS_LOCAL.md dosyalarýna bakýn. Büyük model aðýrlýklý dosyalar repoda saklanmaz; modelleri indirme talimatlarý Docs/MODELS_AND_ENVIRONMENT.md içinde bulunmaktadýr.\n
