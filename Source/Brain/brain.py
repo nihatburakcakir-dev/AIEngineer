@@ -14,6 +14,20 @@ from Source.Core.Planner.action_planner import ActionPlanner
 from Source.Core.Character.character_pipeline import CharacterGenerationPipeline
 
 import traceback
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    """Debug output helper: log to logger.info if available, and keep printing to stdout to preserve behavior."""
+    try:
+        # join args into a single message for logger
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        # logging may not be configured; ignore
+        pass
+    # Preserve existing behavior for callers that rely on stdout prints
+    print(*args, **kwargs)
 
 
 class Brain:
@@ -43,9 +57,9 @@ class Brain:
 
         try:
 
-            print("=" * 60)
-            print("BRAIN")
-            print("=" * 60)
+            _dbg("=" * 60)
+            _dbg("BRAIN")
+            _dbg("=" * 60)
 
             context = {
 
@@ -110,11 +124,11 @@ class Brain:
 
             }
 
-            print("Scene Objects :", len(context["scene"]))
-            print("Prefabs      :", len(context["project"]["prefabs"]))
-            print("Materials    :", len(context["project"]["materials"]))
-            print("Textures     :", len(context["project"]["textures"]))
-            print("Reflection   :", context["reflection"]["classes"])
+            _dbg("Scene Objects :", len(context["scene"]))
+            _dbg("Prefabs      :", len(context["project"]["prefabs"]))
+            _dbg("Materials    :", len(context["project"]["materials"]))
+            _dbg("Textures     :", len(context["project"]["textures"]))
+            _dbg("Reflection   :", context["reflection"]["classes"])
 
             command = self.command_pipeline.process(request)
 
@@ -126,9 +140,9 @@ class Brain:
                 context["documents"],
             )
 
-            print("Intent       :", command.intent)
-            print("Target       :", command.target)
-            print("Docs found   :", len(context["documents"]))
+            _dbg("Intent       :", command.intent)
+            _dbg("Target       :", command.target)
+            _dbg("Docs found   :", len(context["documents"]))
             prompt = (
 
                 SYSTEM_PROMPT
@@ -150,53 +164,53 @@ class Brain:
                 ""
             )
 
-            print("Prompt Ready")
+            _dbg("Prompt Ready")
 
-            print(">>> BEFORE LLM")
+            _dbg(">>> BEFORE LLM")
 
             response = self.client.generate(
                 prompt
             )
 
-            print(">>> AFTER LLM")
+            _dbg(">>> AFTER LLM")
 
-            print("=" * 60)
-            print("LLM RESPONSE")
-            print("=" * 60)
-            print(response)
-            print("=" * 60)
+            _dbg("=" * 60)
+            _dbg("LLM RESPONSE")
+            _dbg("=" * 60)
+            _dbg(response)
+            _dbg("=" * 60)
 
-            print("LLM Finished")
+            _dbg("LLM Finished")
 
-            print(">>> BEFORE PARSER")
+            _dbg(">>> BEFORE PARSER")
 
             tasks = self.parser.parse(
                 response
             )
 
-            print(">>> AFTER PARSER")
+            _dbg(">>> AFTER PARSER")
 
-            print("Parser Finished")
+            _dbg("Parser Finished")
 
-            print(">>> BEFORE PLANNER")
+            _dbg(">>> BEFORE PLANNER")
 
             tasks = self.planner.plan(
                 tasks
             )
 
-            print(">>> AFTER PLANNER")
+            _dbg(">>> AFTER PLANNER")
 
-            print("Planner Finished")
+            _dbg("Planner Finished")
 
             return tasks
 
         except Exception:
 
-            print()
+            _dbg()
 
-            print("=" * 60)
-            print("BRAIN ERROR")
-            print("=" * 60)
+            _dbg("=" * 60)
+            _dbg("BRAIN ERROR")
+            _dbg("=" * 60)
 
             traceback.print_exc()
 
