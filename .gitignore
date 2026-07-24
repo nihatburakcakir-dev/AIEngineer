@@ -98,3 +98,7 @@ Source/Knowledge.zip
 
 Thumbs.db
 .DS_Store
+Tools/ComfyUI/models/
+Tools/ComfyUI/.venv/
+Tools/ComfyUI/models/*.safetensors
+tmp/*.unitypackage
