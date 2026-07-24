@@ -1,4 +1,16 @@
-﻿class Executor:
+﻿import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
+
+
+class Executor:
 
     def __init__(
 
@@ -18,11 +30,11 @@
 
     ):
 
-        print()
+        _dbg()
 
-        print("Executing Plan")
+        _dbg("Executing Plan")
 
-        print("----------------")
+        _dbg("----------------")
 
         for step in plan:
 
@@ -44,9 +56,9 @@
 
             if not ok:
 
-                print()
+                _dbg()
 
-                print(
+                _dbg(
 
                     "Execution stopped."
 
