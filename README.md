@@ -39,8 +39,8 @@ transactional executor.
 
 ```text
 Assets/
-├── AIEngineer/                  # Protected package tooling
-└── AIEngineerGenerated/          # Editable generated games, UI, prefabs, effects, characters
+â”œâ”€â”€ AIEngineer/                  # Protected package tooling
+â””â”€â”€ AIEngineerGenerated/          # Editable generated games, UI, prefabs, effects, characters
 ```
 
 The autonomous workflow protects the package itself. If a package-owned sample
@@ -49,7 +49,7 @@ scene is open, it is copied to `Assets/AIEngineerGenerated` before it is edited.
 ## Quick start
 
 1. Import the Unity package.
-2. Open **AI Engineer → Control Center**.
+2. Open **AI Engineer â†’ Control Center**.
 3. Choose **Create**, **Analyze**, **Repair**, **Games**, or **Memory**.
 4. Describe the feature in Turkish or English; optionally select a reference image.
 5. Review the plan, then choose **Approve and apply autonomously**.
@@ -63,7 +63,7 @@ scene is open, it is copied to `Assets/AIEngineerGenerated` before it is edited.
 | [Archived v0.3.0 Notes](Docs/RELEASE_NOTES_v0.3.0.md) | English archive of the original detailed release notes. |
 | [Changelog](Docs/CHANGELOG.md) | Release history. |
 | [Installation](UnityPackage/INSTALL.md) | Unity package installation. |
-| [Another PC Setup](UnityPackage/BASKA_PC_KURULUM.md) | Backend and Unity setup on another computer. |
+| [Second PC Setup](Docs/SECOND_PC_SETUP.md) | Complete setup for the backend, Unity, Ollama, FLUX, LTX-Video, Hunyuan3D, browser providers, and optional UniRig. |
 | [Control Center Guide](UnityPackage/CONTROL_CENTER_KULLANIM_KILAVUZU.md) | Control Center workflow. |
 | [Model & Autonomy Guide](UnityPackage/MODEL_VE_OTONOM_KULLANIM.md) | Models, providers, review, and autonomous execution. |
 
@@ -81,5 +81,10 @@ python -m unittest test_autonomous_change_protocol.py test_package_delivery.py t
 - Complex flattened UI images may be used as backgrounds while editable Unity controls are created separately.
 - Model plans must pass project, API, scene, and asset validation before they run.
 - Qwen Code and Codex account workflows require active CLI sessions.
-\n\n## Yerel kurulum ve b�y�k modeller\
-L�tfen Docs/MODELS_AND_ENVIRONMENT.md ve Docs/RUN_TESTS_LOCAL.md dosyalar�na bak�n. B�y�k model a��rl�kl� dosyalar repoda saklanmaz; modelleri indirme talimatlar� Docs/MODELS_AND_ENVIRONMENT.md i�inde bulunmaktad�r.\n
+
+## Local setup and large models
+
+See [Second PC Setup](Docs/SECOND_PC_SETUP.md) for reproducible installation
+steps and [Run Tests Locally](Docs/RUN_TESTS_LOCAL.md) for verification.
+Model weights, virtual environments, browser sessions, and API keys are never
+stored in this repository.

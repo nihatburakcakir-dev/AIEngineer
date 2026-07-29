@@ -1,5 +1,24 @@
 # ROADMAP PROGRESS
 
+## v0.3.3: Ses Sistemi
+
+**Durum: ILK GUVENLI DILIM TAMAMLANDI (28 Temmuz 2026)**
+
+- `assign_audio` change-set operasyonu eklendi. Model, projede gercekten bulunan `.wav`, `.mp3`, `.ogg`, `.aiff` veya `.aif` AudioClip varligini gercek bir Hierarchy hedefine baglayabilir.
+- Unity hedefteki `AudioSource` bileşenini yeniden kullanir veya eksikse ekler; `volume`, `spatialBlend`, `loop` ve `playOnAwake` ayarlarini sinirli ve dogrulanabilir bicimde uygular.
+- Ses islemi aktif sahne transaction snapshot'ina dahildir. Uygulama sonrasi AudioClip baglantisi ve AudioSource ayarlari dogrulanir.
+- Planlayici, efekt ile ses istendiginde `create_effect` ve `assign_audio` islemlerini ayni change-set icinde uretmeye yonlendirildi; olmayan bir ses dosyasi uydurmasi yasaklandi.
+- Regresyon: otonom protokol ve gorsel uretim paketinde 72/72 Python testi PASS.
+
+## v0.3.2: Animasyon Sistemi
+
+**Durum: TAMAMLANDI (24 Temmuz 2026)**
+
+- Unity-native animasyon change-set operasyonları eklendi: `create_animation_clip`, `create_animator_controller`, `create_animator_state`, `create_animator_transition` ve `assign_animation`.
+- `.anim` ve `.controller` varlıkları transaction snapshot kapsamına alınıyor; state/transition/controller bağlantıları yalnızca mevcut Unity varlıklarına uygulanıyor.
+- Doğrulama, state'in istenen AnimationClip'e bağlandığını ve hedef Animator'ın istenen RuntimeAnimatorController'ı kullandığını da kontrol eder. Desteklenmeyen Transform alanlarına animation curve yazma istekleri protokol tarafında reddedilir.
+- Regresyon: 63 Python testi geçti; Unity 6000.3.18f1 script derlemesi yeni hata vermeden tamamlandı.
+
 ## v0.3.1: Gorsel Uretimi
 
 **Durum: TAMAMLANDI (23 Temmuz 2026)**

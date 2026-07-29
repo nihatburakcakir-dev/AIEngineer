@@ -76,6 +76,39 @@ class VisualAnalysisTests(unittest.TestCase):
         self.assertEqual(analysis.assets.dimension, "3D")
         self.assertEqual(analysis.camera.angle, "unknown")
 
+    def test_region_grounding_accepts_valid_qwen_boxes_without_confidence(self):
+        response = {"message": {"content": {
+            "regions": [
+                {"label": "right_eye", "box": [407, 395, 482, 446]},
+                {"label": "left_eye", "box": [631, 370, 703, 425]},
+            ]
+        }}}
+
+        regions = VisionClient(transport=lambda _: response).locate_regions(self.image, "two eyes")
+
+        self.assertEqual(regions, [(407.0, 395.0, 482.0, 446.0), (631.0, 370.0, 703.0, 425.0)])
+
+    def test_reference_grounding_sends_scene_and_reference_together(self):
+        captured = {}
+
+        def transport(payload):
+            captured.update(payload)
+            return {"message": {"content": {
+                "regions": [{
+                    "label": "reference match",
+                    "box": [100, 200, 300, 400],
+                    "confidence": 0.9,
+                }]
+            }}}
+
+        regions = VisionClient(transport=transport).locate_reference_regions(
+            self.image, self.image, "background diamond"
+        )
+
+        self.assertEqual(regions, [(100.0, 200.0, 300.0, 400.0)])
+        self.assertEqual(len(captured["messages"][0]["images"]), 2)
+        self.assertIn("Do not substitute another object", captured["messages"][0]["content"])
+
     def test_parser_normalizes_common_local_model_aliases(self):
         response = {
             "ui": ["Race Track"],
@@ -91,6 +124,21 @@ class VisualAnalysisTests(unittest.TestCase):
         self.assertEqual(analysis.assets.dimension, "3D")
         self.assertEqual(analysis.assets.asset_types, ["track", "stone"])
         self.assertEqual(analysis.lighting.atmosphere, "ambient lighting")
+
+    def test_parser_normalizes_qwen_vl_scene_asset_and_lighting_aliases(self):
+        response = {
+            "ui": [],
+            "scene": {"type": "fantasy outdoor environment", "elements": ["stone wolf head", "tunnel"]},
+            "assets": {"main": "stone wolf sculpture", "secondary": ["moss", "blue glow"]},
+            "camera": {"angle": "eye-level", "focus": "wolf head"},
+            "lighting": {"primary": "blue magical glow", "secondary": "daylight"},
+        }
+        analysis = ImageParser().parse(self.image, response)
+        self.assertEqual(analysis.scene.objects, ["stone wolf head", "tunnel"])
+        self.assertEqual(analysis.scene.composition, "fantasy outdoor environment")
+        self.assertIn("stone wolf sculpture", analysis.assets.asset_types)
+        self.assertEqual(analysis.camera.framing, "wolf head")
+        self.assertEqual(analysis.lighting.atmosphere, "blue magical glow")
 
     def test_parser_normalizes_dimension_enum_and_mapper_ignores_scene_object_as_ui(self):
         response = visual_response()
