@@ -1,26 +1,19 @@
-# AI Engineer Complete
+# AI Engineer Unity Package
 
-Local-first Unity AI engineering tools, workflows, and samples for Unity 6.
+Unity 6 runtime contracts and the protected editor workspace for AI Engineer.
 
-Included workflows
+The package provides:
 
-- Project indexing, code model, graph and Unity expertise.
-- Transactional planning, autonomous apply, compile repair, Play Mode validation and rollback.
-- Visual analysis, character placeholders and game scaffolding.
-- Local Ollama autonomous code/scene/prefab/effect generation with transactional rollback, Qwen Code and Codex ChatGPT Plus account providers, and optional API-key cloud routing.
-- GOKBORU: ATES YOLU Turkish-mythology mobile marble-shooter sample.
-- AI Engineer > Control Center editor dashboard.
+- the unified Control Center;
+- project and workspace context;
+- local, browser, and API provider selection;
+- validated transactional execution;
+- compile/Console monitoring, repair, and rollback;
+- 2D, VFX, 3D, audio, and animation operations.
 
-Install
+The editor implementation is restored from
+`Protected/AIEngineer-Protected-Source.rar` before the package is linked or
+imported.
 
-1. Use Assets > Import Package > Custom Package and select AIEngineer-Complete.unitypackage.
-2. Open AI Engineer > Control Center for the dashboard.
-3. Open Assets/AIEngineerGenerated/Games/ReferenceZumaPrototype/ReferenceZumaPrototype.unity for the themed mobile sample.
-
-UPM alternative: copy UnityPackage outside Assets, then use Window > Package Manager > + > Add package from disk and choose package.json.
-
-The dashboard sends project-aware requests to the local Python service. Models may
-inspect the project but return a validated change-set; Unity takes a snapshot,
-applies supported file/scene/prefab/effect operations, compiles, repairs and rolls
-back on failure. Full autonomy can be disabled whenever review-first operation is
-preferred.
+Use the canonical [Second PC Setup](../Docs/SECOND_PC_SETUP.md). Do not maintain
+a second installation guide in this directory.

@@ -1,36 +1,40 @@
 # AI Engineer — Second PC Setup
 
-> Rebuild the development machine without copying model weights into Git.
+> The canonical Windows installation guide for the current development build.
 
 ## Installation map
 
-| Capability | Required component | Installed separately? |
-|---|---|---:|
-| Unity project automation | Unity 6 + AI Engineer package | Yes |
-| Local planning and C# work | Python backend + Ollama | Yes |
-| 2D generation and reference editing | ComfyUI + FLUX.2 Klein 4B | Optional |
-| Animated fire, wind, magic and explosions | LTX-Video 2B + T5 encoder | Optional |
-| Image-to-3D generation | Hunyuan3D 2.1 / 2mv | Optional |
-| Browser account provider | Node.js + Playwright | Optional |
-| Automatic 3D rigging | WSL2 + UniRig | Optional / experimental |
+| Layer | Required | Purpose |
+|---|---:|---|
+| Git + WinRAR | Yes | Clone the repository and unlock protected source |
+| Unity 6 | Yes | Run the Control Center and execute change sets |
+| Python 3.11 | Yes | Local orchestration service |
+| Ollama | Recommended | Local planning, code, and vision specialists |
+| ComfyUI + FLUX | Optional | Local 2D generation and reference editing |
+| LTX-Video | Optional | Animated VFX generation |
+| Hunyuan3D | Optional | Local image-to-3D generation |
+| Node.js + Playwright | Optional | Signed-in browser provider bridge |
+| WSL2 + UniRig | Experimental | Automatic rigging research |
 
-Large checkpoints, virtual environments, API keys and `ai_config.json` are
-machine-local. They must not be committed to GitHub.
+Model weights, virtual environments, API keys, browser profiles, and extracted
+proprietary source must remain local.
 
-## 1. Base software
+## 1. Install the base software
 
 Install:
 
 - [Git for Windows](https://git-scm.com/download/win)
+- [WinRAR](https://www.win-rar.com/download.html)
 - [Python 3.11](https://www.python.org/downloads/)
 - [Node.js LTS](https://nodejs.org/)
-- [Unity Hub](https://unity.com/download) and Unity `6000.3.18f1` or a compatible Unity 6 release
+- [Unity Hub](https://unity.com/download)
+- Unity `6000.3.18f1`, or a compatible Unity 6 editor
 - [Ollama for Windows](https://ollama.com/download/windows)
-- NVIDIA Studio/Game Ready driver appropriate for the installed GPU
+- A current NVIDIA driver for local GPU providers
 
-Enable **Add Python to PATH** during Python installation.
+During Python installation enable **Add Python to PATH**.
 
-Verify from PowerShell:
+Verify:
 
 ```powershell
 git --version
@@ -40,38 +44,80 @@ npm --version
 ollama --version
 ```
 
-## 2. Clone AI Engineer
+Clone the current default branch:
 
 ```powershell
 git clone https://github.com/nihatburakcakir-dev/AIEngineer.git C:\AIEngineer
 Set-Location C:\AIEngineer
-git checkout codex/v0.3.0
 ```
 
-If the protected source package is supplied with the release, extract
-`Protected\AIEngineer-Protected-Source.rar` into the repository root before
-starting the backend. It restores `Source\Core`, `Source\LLM`, and
-`UnityPackage\Editor`. Never commit the extracted files or the archive
-password.
+## 2. Unlock the protected source
 
-## 3. Python backend
+The repository contains:
+
+```text
+Protected\AIEngineer-Protected-Source.rar
+```
+
+The archive restores:
+
+```text
+Source\Core\
+Source\LLM\
+UnityPackage\Editor\
+```
+
+Obtain the password privately from the repository owner. Do not write it into a
+script, issue, commit, or documentation file.
+
+### WinRAR interface
+
+1. Open `Protected\AIEngineer-Protected-Source.rar`.
+2. Choose **Extract To**.
+3. Select `C:\AIEngineer`.
+4. Enter the privately supplied password.
+5. Keep the archive paths enabled.
+
+### PowerShell
+
+The following command opens WinRAR and requests the password interactively:
+
+```powershell
+& "C:\Program Files\WinRAR\WinRAR.exe" x `
+  ".\Protected\AIEngineer-Protected-Source.rar" ".\"
+```
+
+Verify the extraction:
+
+```powershell
+Test-Path .\Source\Core\Models\change_protocol.py
+Test-Path .\Source\LLM\ollama_client.py
+Test-Path .\UnityPackage\Editor\AIEngineerControlCenter.cs
+```
+
+All three commands must return `True`. These folders are ignored by Git and
+must stay untracked.
+
+## 3. Configure the Python backend
+
+Create an isolated environment:
 
 ```powershell
 Set-Location C:\AIEngineer
 py -3.11 -m venv .venv
 .\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install pillow opencv-python-headless
-Copy-Item ai_config.example.json ai_config.json
+Copy-Item .\ai_config.example.json .\ai_config.json
 ```
 
 Edit `ai_config.json`:
 
 - Set `project_root` to the Unity project.
-- Keep API keys in environment variables, not in this file.
-- Update absolute workflow paths if AI Engineer is installed somewhere other
-  than `C:\AIEngineer`.
+- Update absolute workflow paths if the repository is not at `C:\AIEngineer`.
+- Select only models installed on this computer.
+- Keep secrets in environment variables.
 
-Start the service:
+Start the backend:
 
 ```powershell
 .\.venv\Scripts\python.exe -m Source.Server.autonomous_server
@@ -83,52 +129,58 @@ Health check:
 Invoke-RestMethod http://127.0.0.1:8080/ready
 ```
 
-## 4. Unity package
+## 4. Install the Unity package
 
-Either import the release `.unitypackage`, or copy `UnityPackage` into the
-target project as `Assets\AIEngineer`.
+### Package Manager
+
+1. Open the target Unity project.
+2. Choose **Window → Package Manager**.
+3. Select **+ → Add package from disk**.
+4. Select `C:\AIEngineer\UnityPackage\package.json`.
+5. Wait for compilation to finish.
+
+For an embedded package, copy `UnityPackage` into the target project as
+`Assets\AIEngineer`.
 
 Open:
 
 ```text
-AI Engineer > Control Center
+AI Engineer → Control Center
 ```
 
-In Control Center select:
+Select:
 
-- Backend folder: `C:\AIEngineer`
-- Python executable: `C:\AIEngineer\.venv\Scripts\python.exe`
+```text
+Backend folder: C:\AIEngineer
+Python:        C:\AIEngineer\.venv\Scripts\python.exe
+```
 
-Wait for Unity compilation to finish before submitting a job.
+## 5. Install local specialist models
 
-## 5. Ollama models
-
-Start with the bounded local coding model:
+AI Engineer routes roles independently. Install only the roles you intend to
+run locally:
 
 ```powershell
 ollama pull qwen2.5-coder:14b
-```
-
-Install the configured vision/planning models only when enough RAM and disk are
-available:
-
-```powershell
 ollama pull qwen3-vl:30b
 ollama pull qwen3.6:35b
-```
-
-Confirm:
-
-```powershell
+ollama pull qwen3-coder:30b
 ollama list
 ```
 
-Smaller models can be selected in `ai_config.json`; do not download every model
-variant by default.
+Suggested roles:
 
-## 6. ComfyUI
+| Role | Example configuration |
+|---|---|
+| Fast code and validation | `qwen2.5-coder:14b` |
+| Planning and project reasoning | `qwen3.6:35b` |
+| Visual grounding | `qwen3-vl:30b` |
+| Heavy repair/refactoring | `qwen3-coder:30b` |
 
-Clone ComfyUI and create its isolated environment:
+Large models are optional. Update `model_routes` in `ai_config.json` when a
+smaller local model is preferred.
+
+## 6. Install ComfyUI and FLUX
 
 ```powershell
 Set-Location C:\AIEngineer\Tools
@@ -138,103 +190,90 @@ py -3.11 -m venv .\ComfyUI\.venv
 .\ComfyUI\.venv\Scripts\python.exe -m pip install -r .\ComfyUI\requirements.txt
 ```
 
-Copy the tracked workflow templates:
+Download FLUX.2 Klein 4B from the official
+[Black Forest Labs repository](https://github.com/black-forest-labs/flux2) or
+[model page](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B).
 
-```powershell
-Copy-Item C:\AIEngineer\Tools\Workflows\*.json C:\AIEngineer\Tools\ComfyUI\user\default\workflows\ -Force
+Expected checkpoint:
+
+```text
+C:\AIEngineer\Tools\ComfyUI\models\checkpoints\flux-2-klein-4b.safetensors
 ```
 
-Start:
+Copy the API workflows:
+
+```powershell
+New-Item -ItemType Directory `
+  C:\AIEngineer\Tools\ComfyUI\user\default\workflows -Force
+Copy-Item C:\AIEngineer\Tools\Workflows\*.json `
+  C:\AIEngineer\Tools\ComfyUI\user\default\workflows\ -Force
+```
+
+Start ComfyUI:
 
 ```powershell
 Set-Location C:\AIEngineer\Tools\ComfyUI
-.\.venv\Scripts\python.exe main.py --listen 127.0.0.1 --port 8188
+.\.venv\Scripts\python.exe main.py `
+  --listen 127.0.0.1 --port 8188 --disable-auto-launch
 ```
 
-Open `http://127.0.0.1:8188`.
+No custom LoRA is required or shipped. The default route uses the base FLUX
+checkpoint.
 
-## 7. FLUX.2 Klein 4B
+## 7. Install LTX-Video for animated VFX
 
-Use the Apache-2.0 FLUX.2 Klein 4B checkpoint from the official
-[Black Forest Labs repository](https://github.com/black-forest-labs/flux2) or
-[Hugging Face model page](https://huggingface.co/black-forest-labs/FLUX.2-klein-4B).
-
-The configured single-file checkpoint name is:
-
-```text
-flux-2-klein-4b.safetensors
-```
-
-Place it under:
-
-```text
-C:\AIEngineer\Tools\ComfyUI\models\checkpoints\
-```
-
-Keep these tracked API workflows:
-
-```text
-Tools\Workflows\flux2-klein-4b-api.json
-Tools\Workflows\flux2-klein-4b-reference-api.json
-```
-
-## 8. LTX-Video VFX
-
-Download the official 2B distilled FP8 checkpoint from
+Download the official LTX checkpoint from
 [Lightricks/LTX-Video](https://huggingface.co/Lightricks/LTX-Video):
 
 ```text
 ltxv-2b-0.9.8-distilled-fp8.safetensors
 ```
 
-Place it under:
+Place it at:
 
 ```text
 C:\AIEngineer\Tools\ComfyUI\models\checkpoints\
 ```
 
-The configured T5 encoder is:
-
-```text
-t5xxl_fp8_e4m3fn.safetensors
-```
-
-Place it under:
+Place the configured T5 encoder at:
 
 ```text
 C:\AIEngineer\Tools\ComfyUI\models\text_encoders\
+t5xxl_fp8_e4m3fn.safetensors
 ```
 
-LTX is used for authored animated effects such as fire, smoke, wind, water,
-magic and explosions. Simple glow/pulse effects stay Unity-native.
+Use the tracked workflow:
 
-## 9. Hunyuan3D
+```text
+Tools\Workflows\ltx-vfx-i2v-api.json
+```
 
-Clone the official implementation:
+Set `comfyui_vfx_workflow_path` in `ai_config.json` to that file.
+
+## 8. Install Hunyuan3D
 
 ```powershell
 Set-Location C:\AIEngineer\Tools
 git clone https://github.com/Tencent-Hunyuan/Hunyuan3D-2.1.git
 py -3.11 -m venv .\Hunyuan3D-2.1\.venv
 .\Hunyuan3D-2.1\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\Hunyuan3D-2.1\.venv\Scripts\python.exe -m pip install -r .\Hunyuan3D-2.1\requirements.txt
+.\Hunyuan3D-2.1\.venv\Scripts\python.exe -m pip install `
+  -r .\Hunyuan3D-2.1\requirements.txt
 ```
 
-Model checkpoints are downloaded from the official model identifiers used by
-Hunyuan. Keep them outside Git. For multi-view generation, place the downloaded
-model under:
-
-```text
-C:\AIEngineer\Models\Hunyuan3D-2mv\
-```
-
-The AI Engineer runner is:
+The AI Engineer entry point is:
 
 ```text
 scripts\generate_hunyuan3d.py
 ```
 
-## 10. ChatGPT browser bridge
+Model caches belong under local `Models\` or the provider cache and must not be
+committed. Front, left, right, and rear references can be supplied together for
+multi-view reconstruction.
+
+## 9. Configure browser accounts
+
+Install the browser bridge:
 
 ```powershell
 Set-Location C:\AIEngineer\Tools\ChatGPTBrowser
@@ -242,15 +281,37 @@ npm install playwright
 npx playwright install chromium
 ```
 
-Start the browser through Control Center and sign in manually. Browser sessions,
-cookies and credentials must remain local.
+In **AI Engineer Settings**, connect the selected browser account. ChatGPT,
+Gemini, Claude, Grok, and Qwen profile surfaces are available. Authentication
+is completed on the provider's own page.
 
-## 11. UniRig (experimental, no Blender required)
+The automated image bridge currently uses ChatGPT. Other browser providers may
+be used only where their selected route is implemented.
 
-UniRig accepts OBJ/FBX/GLB/VRM and can output a skeleton FBX plus a fully
-skinned GLB. Blender is optional and is not required for this pipeline.
+## 10. Configure API providers
 
-Enable WSL2:
+The current settings surface supports:
+
+- `OPENROUTER_API_KEY` for OpenRouter-compatible routing
+- `QWEN_CODE_API_KEY` for Qwen API/code routing
+- `MESHY_API_KEY` as an optional cloud-3D credential slot
+
+Example:
+
+```powershell
+setx OPENROUTER_API_KEY "your-key"
+setx QWEN_CODE_API_KEY "your-key"
+setx MESHY_API_KEY "your-key"
+```
+
+Restart Unity after changing persistent environment variables. A saved Meshy
+key does not by itself enable a Meshy execution route; the local Hunyuan3D path
+is the current implemented 3D provider.
+
+## 11. Rigging research environment
+
+Fully automatic rigging is under active development. The current research path
+uses WSL2 and UniRig; it is not yet a production requirement.
 
 ```powershell
 wsl --install -d Ubuntu-22.04
@@ -260,58 +321,59 @@ Inside Ubuntu:
 
 ```bash
 mkdir -p ~/AIEngineerTools
-git clone https://github.com/VAST-AI-Research/UniRig.git ~/AIEngineerTools/UniRig
-curl -LsSf https://astral.sh/uv/install.sh | sh
-export PATH="$HOME/.local/bin:$PATH"
-cd ~/AIEngineerTools/UniRig
-uv python install 3.11
-uv venv --python 3.11 .venv
-source .venv/bin/activate
+cd ~/AIEngineerTools
+git clone https://github.com/VAST-AI-Research/UniRig.git
 ```
 
-Install the CUDA/PyTorch dependencies appropriate for the new PC. UniRig
-requires an NVIDIA CUDA GPU with at least 8 GB VRAM. The rigging integration is
-experimental and should be validated on a test mesh before enabling it in a
-production Unity project.
+The target pipeline is:
 
-Official examples:
-
-```bash
-bash launch/inference/generate_skeleton.sh \
-  --input model.glb --output model_skeleton.fbx
-
-bash launch/inference/generate_skin.sh \
-  --input model_skeleton.fbx --output model_skin.fbx
-
-bash launch/inference/merge.sh \
-  --source model_skin.fbx --target model.glb --output model_rigged.glb
+```text
+3D mesh
+  → object/character classification
+  → skeleton selection or generation
+  → skin weights
+  → Unity prefab and Animator wiring
+  → motion validation
 ```
 
-## 12. Validation
+Do not describe arbitrary-mesh rigging as complete until the full acceptance
+loop passes.
 
-Run backend tests:
+## 12. Final verification
+
+Confirm:
 
 ```powershell
-Set-Location C:\AIEngineer
-.\.venv\Scripts\python.exe -m unittest `
-  test_phase5_visual_analysis.py `
-  test_autonomous_change_protocol.py `
-  test_asset_generation.py
+Invoke-RestMethod http://127.0.0.1:8080/ready
+Invoke-RestMethod http://127.0.0.1:8188/system_stats
+ollama list
 ```
 
-Expected local services:
+In Unity:
 
-| Service | Address |
-|---|---|
-| AI Engineer backend | `http://127.0.0.1:8080` |
-| Ollama | `http://127.0.0.1:11434` |
-| ComfyUI | `http://127.0.0.1:8188` |
+1. Open **AI Engineer → Control Center**.
+2. Add the Unity project as an approved workspace.
+3. Select **Local Model**, **Browser**, or **API**.
+4. Submit a read-only project question first.
+5. Confirm live workflow progress and manual stop.
+6. Run an apply task only after the project context is correct.
 
-## Files that must remain private
+## Private and machine-local files
 
-- `ai_config.json`
-- API keys and environment-variable dumps
-- Browser profiles/cookies
-- `.venv`, model checkpoints and caches
-- Unity `Library`, `Temp`, logs and generated backups
-- Any decrypted protected-source directory
+Never commit:
+
+```text
+ai_config.json
+.venv\
+Models\
+Tools\ComfyUI\
+Tools\Hunyuan3D-2.1\
+Tools\Hunyuan3D-2mv\
+Tools\ChatGPTBrowser\node_modules\
+Source\Core\
+Source\LLM\
+UnityPackage\Editor\
+*.safetensors
+*.ckpt
+*.pth
+```

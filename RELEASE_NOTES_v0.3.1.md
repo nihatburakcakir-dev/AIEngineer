@@ -1,65 +1,81 @@
-# AI Engineer v0.3.1 — Görsel Varlık Üretimi
+# AI Engineer v0.3.1 — Visual and Multi-Model Production
 
-> Yerel AI uzmanları artık tek bir Unity isteği altında birlikte çalışır.
+> One Unity request can now coordinate project reasoning, code, vision, and
+> asset specialists through a single validated workflow.
+
+## Highlights
+
+### Unified specialist orchestration
+
+The user submits one request. AI Engineer decides when it needs project
+analysis, C# generation, visual grounding, 2D assets, VFX, or 3D production.
+Specialists communicate through structured handoffs and converge on one
+reviewable change set.
 
 ```mermaid
 flowchart LR
-    U["Tek talimat\n+referans görsel isteğe bağlı"] --> P["Qwen 3.6\n+planlama ve iş dağıtımı"]
-    U --> V["Qwen VL\n+görsel kanıt"]
-    P --> C["Qwen Coder\n+Unity kodu ve change set"]
-    V --> C
-    C --> F["Flux.2 Klein 4B\n+2D görsel üretimi / düzenleme"]
-    C --> X["Unity\n+import · doğrulama · rollback"]
-    F --> X
+    U["Prompt + references"] --> O["Orchestrator"]
+    O --> P["Planning"]
+    O --> C["Unity / C#"]
+    O --> V["Vision"]
+    O --> A["2D · VFX · 3D"]
+    P --> S["Validated change set"]
+    C --> S
+    V --> S
+    A --> S
+    S --> X["Apply · compile · repair · rollback"]
 ```
 
-## Öne çıkanlar
+### Local, browser, and API modes
 
-### Tek istek, otomatik uzman yönlendirmesi
+- Local Ollama routes support configurable planning, code, repair, and vision
+  roles.
+- Browser account surfaces are available for ChatGPT, Gemini, Claude, Grok,
+  and Qwen.
+- The authenticated ChatGPT browser bridge can generate or edit reference
+  images when enabled.
+- OpenRouter-compatible and Qwen API routes are available.
+- A dedicated Meshy key slot prepares optional cloud-3D integration; local
+  Hunyuan3D is the implemented 3D route.
 
-Control Center artık model veya araç düğmeleriyle iş bölmez. Kullanıcı tek bir niyet yazar; sistem planlama, görsel analiz, C# üretimi ve 2D varlık üretimi gereken yerde ilgili yerel uzmana yönlendirir.
+### 2D and animated VFX
 
-Örnek:
+- FLUX.2 Klein 4B generates and edits local 2D assets through ComfyUI.
+- Reference images can enter through file selection, drag-and-drop, or
+  clipboard paste.
+- Generated images are imported as Unity textures or Sprites and can be wired
+  into prefabs.
+- LTX-Video provides an optional animated VFX workflow.
+- No custom LoRA is bundled in this release.
 
-> “Bu referans görselden sarı bir karakter Sprite'ı üret, prefab oluştur ve hareket kodunu ekle.”
+### Multi-view 3D
 
-### Flux.2 Klein 4B entegrasyonu
+- Hunyuan3D supports single-reference generation.
+- Front, left, right, and rear references can be routed together.
+- Generated models are imported with material data, packaged as prefabs, and
+  opened in a dedicated 3D preview scene.
 
-- `generate_image` change-set işlemi eklendi.
-- ComfyUI üzerinden metinden görsel ve referans görselden düzenleme desteklenir.
-- Çıktılar yalnızca `Assets/AIEngineerGenerated/` altında PNG olarak yazılır.
-- Unity çıktıyı otomatik içe aktarır; istenirse Sprite importer uygular.
-- Üretim öncesi snapshot alınır; hata halinde transaction rollback çalışır.
+### Project-level autonomy
 
-### Referans görsel deneyimi
+- Approved workspace folders can be browsed and edited independently of the
+  selected AI provider.
+- The active Unity scene, scripts, assets, packages, and Console evidence are
+  included in planning context.
+- Live progress reports which specialist or operation is active.
+- Manual stop performs a safe rollback.
+- Console errors can enter a bounded automatic repair loop.
 
-- Her tür ekran görüntüsü, fotoğraf veya konsept görsel kullanılabilir.
-- Sürükle-bırak, dosya seçme ve Windows panosundan Ctrl+V desteklenir.
-- Referans proje içine güvenli, benzersiz bir kopya olarak alınır.
-- Vision modeli ilk yüklenirken oluşabilecek yanlış zaman aşımı için süre artırıldı.
+## In active development
 
-### Daha temiz Control Center
+Unity-native animation operations are available. Fully automatic rigging and
+end-to-end animation for arbitrary generated meshes remain in development.
+UniRig is being evaluated for local skeleton generation and skin weighting.
 
-- Oluştur / Analiz / Onar ana akışı sadeleştirildi.
-- Oyunlar ve Hafıza ana ekrandan kaldırıldı.
-- Tek sütunlu, daha sıkı düzen ve vurgulu ana eylem düğmesi eklendi.
-- Teknik sağlayıcı ayarları ana üretim akışından çıkarıldı.
+## Distribution
 
-## Model rolleri
+The proprietary implementation is stored in the encrypted
+`Protected/AIEngineer-Protected-Source.rar` archive. Model weights, extracted
+source, API keys, browser profiles, and virtual environments remain outside
+Git.
 
-| Rol | Yerel model | Sorumluluk |
-| --- | --- | --- |
-| Orkestrasyon | Qwen 3.6 35B | Niyeti parçalar ve uzmanlara iş devreder |
-| Kod | Qwen3 Coder 30B | Unity C# ve uygulanabilir change set üretir |
-| Görsel analiz | Qwen3 VL 30B | Referans görselden kanıt çıkarır |
-| 2D görsel | Flux.2 Klein 4B | Sprite / konsept üretir ve düzenler |
-
-## Doğrulama
-
-- Python regresyonları: **45/45 geçti**.
-- `generate_image` için hedef-yol, PNG, boyut, Sprite import ve rollback korumaları test edildi.
-- Unity Control Center derleme hataları düzeltildi; layout Begin/End dengesi kontrol edildi.
-
-## Kurulum notu
-
-ComfyUI çalışma zamanı, Python sanal ortamı ve model ağırlıkları depo dışında tutulur. `Tools/Workflows` altındaki iki API workflow şablonu sürüm kontrolündedir; yerel ComfyUI kurulumu bu şablonları kullanmalıdır.
+See [Second PC Setup](Docs/SECOND_PC_SETUP.md) for the complete installation.

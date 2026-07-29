@@ -18,7 +18,7 @@
   "comfyui_workflow_path": "C:/AIEngineer/Tools/Workflows/flux2-klein-4b-api.json",
   "comfyui_reference_workflow_path": "C:/AIEngineer/Tools/Workflows/flux2-klein-4b-reference-api.json",
   "comfyui_timeout": 180,
-  "comfyui_vfx_workflow_path": "C:/AIEngineer/Tools/ComfyUI/ltx-vfx-i2v-api.json",
+  "comfyui_vfx_workflow_path": "C:/AIEngineer/Tools/Workflows/ltx-vfx-i2v-api.json",
   "comfyui_vfx_model_file": "ltxv-2b-0.9.8-distilled-fp8.safetensors",
   "comfyui_vfx_text_encoder": "t5xxl_fp8_e4m3fn.safetensors",
   "comfyui_vfx_timeout": 600,

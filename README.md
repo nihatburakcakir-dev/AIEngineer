@@ -1,88 +1,185 @@
-# AI Engineer v0.3.0
+<div align="center">
 
-> **A local-first AI production workspace for Unity 6.**
-> Plan, review, validate, apply, and undo Unity changes from one Control Center.
+# AI Engineer
 
-| Unity | Primary models | Interface | Release |
-| --- | --- | --- | --- |
-| Unity 6 / 6000.x | `qwen3:30b` + `llava:7b` | Turkish & English | v0.3.0 |
+### A project-aware, multi-model engineering workspace for Unity 6
+
+[![Unity](https://img.shields.io/badge/Unity-6000.x-111111?logo=unity)](https://unity.com/)
+[![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)](Docs/SECOND_PC_SETUP.md)
+[![Runtime](https://img.shields.io/badge/Runtime-Local--first-20C997)](Docs/TECHNICAL_OVERVIEW.md)
+[![Build](https://img.shields.io/badge/Build-v0.3.x%20Development-6F42C1)](RELEASE_NOTES_v0.3.1.md)
+[![Source](https://img.shields.io/badge/Source-Protected-E67E22)](#authorized-source-access)
+
+**One request enters the Control Center. Project context, specialist models,
+asset generators, validation, and rollback work together behind it.**
+
+[Current capabilities](#current-development-build) ·
+[Architecture](#one-prompt-coordinated-specialists) ·
+[Setup](Docs/SECOND_PC_SETUP.md) ·
+[Roadmap](Docs/ROADMAP.md)
+
+</div>
+
+---
+
+## Current development build
+
+The repository landing page reflects the newest integrated workflow—not the
+older phase-by-phase prototype.
+
+| Area | Current state |
+|---|---|
+| **Unified Control Center** | Ask, plan, or apply from one prompt with live workflow progress, manual stop, and safe rollback. |
+| **Project awareness** | Reads approved Unity projects and workspace folders, scene hierarchy, scripts, prefabs, assets, render pipeline, and Console errors. |
+| **Multi-model orchestration** | Routes one request through planning, code, vision, asset, and validation specialists using structured handoffs. |
+| **Provider choice** | Switch between local models, signed-in browser accounts, and API providers without changing the prompt workflow. |
+| **2D and VFX** | Reference-aware image editing, Sprite/prefab creation, Unity-native effects, FLUX generation, and LTX-assisted animated VFX. |
+| **3D** | Single-image or multi-view Hunyuan3D generation with Unity material, prefab, and preview-scene installation. |
+| **Autonomous repair** | Watches compilation and Console errors, attempts bounded repairs, revalidates, and rolls back unsafe results. |
+| **Rigging and animation** | Unity-native animation operations are available; fully automatic mesh rigging and end-to-end animation are **actively being developed**. |
+
+## One prompt, coordinated specialists
+
+AI Engineer does not expose a separate production button for every model.
+Specialists exchange structured project context and change-set results through
+the orchestrator.
 
 ```mermaid
 flowchart LR
-    A[Describe a feature] --> B[AI Engineer Control Center]
-    B --> C[Project-aware plan]
-    C --> D[Reviewable change set]
-    D --> E{Validated?}
-    E -- Yes --> F[Apply, compile, verify]
-    E -- No --> G[Repair or rollback]
+    U["One prompt<br/>+ optional references"] --> C["AI Engineer<br/>Control Center"]
+    C --> P["Project context<br/>scene · code · assets · Console"]
+    P --> O["Orchestrator"]
+    O --> L["Planning specialist"]
+    O --> K["C# / Unity specialist"]
+    O --> V["Vision specialist"]
+    O --> A["2D · VFX · 3D specialists"]
+    L --> S["Validated change set"]
+    K --> S
+    V --> S
+    A --> S
+    S --> X["Transactional Unity executor"]
+    X --> Q{"Compile and validation pass?"}
+    Q -- Yes --> R["Keep result"]
+    Q -- No --> F["Repair or rollback"]
+    F --> O
 ```
 
-## Build Unity features with safer AI assistance
+This is coordinated specialist communication rather than unrestricted
+model-to-model chat. Each handoff is bounded by project evidence, supported
+operations, output paths, and validation rules.
 
-AI Engineer reads the active scene, existing C# APIs, project assets, and local
-Unity documentation before it proposes a change. Instead of allowing raw model
-output to write directly into a project, it uses a reviewable change set and a
-transactional executor.
+## Provider architecture
 
-### What is included in v0.3.0
+| Mode | Available routes | Notes |
+|---|---|---|
+| **Local** | Ollama text/code/vision routes, FLUX.2 Klein 4B, LTX-Video, Hunyuan3D | Default privacy-first path; model roles are configurable. |
+| **Browser accounts** | ChatGPT, Gemini, Claude, Grok, Qwen connection surfaces | Authentication stays in provider-owned browser profiles. The automated image bridge currently uses ChatGPT; other browser routes remain provider-dependent. |
+| **API** | OpenRouter-compatible routing and Qwen API; Meshy credential slot for optional cloud 3D integration | Keys are stored in user environment variables, never in the repository. |
 
-| Capability | What it does |
-| --- | --- |
-| **Gameplay planning** | Produces two-pass plans for bombs, power-ups, chain reactions, effects, audio, and gameplay code. |
-| **Project grounding** | Validates real scene paths, public script APIs, asset paths, and component targets. |
-| **Safe execution** | Creates a backup, waits for compilation, validates results, and rolls back failed work. |
-| **Mobile UI** | Builds landscape or portrait entry UI with reference images, real CTA buttons, and scene/gameplay transitions. |
-| **Unity generation** | Creates scripts, GameObjects, components, prefabs, materials, ParticleSystem effects, characters, and prototypes. |
-| **Model providers** | Uses local Ollama by default; optional Qwen Code and Codex account workflows are available. |
+Example local roles are defined in
+[`ai_config.example.json`](ai_config.example.json). Models can be replaced
+without changing the Control Center workflow.
 
-## Where generated work goes
+### LoRA status
+
+No project-specific LoRA is bundled, trained, or required in the current
+pipeline. The shipped configuration uses base checkpoints and deterministic
+workflow templates. ComfyUI can support a LoRA later, but the repository does
+not claim a fine-tuned adapter that is not actually present.
+
+## Asset pipelines
+
+| Request | Primary path | Unity result |
+|---|---|---|
+| Generate or edit a 2D reference | Signed-in ChatGPT when enabled, otherwise local FLUX | PNG → Texture/Sprite → prefab |
+| Create an animated visual effect | Unity-native effect or local LTX/ComfyUI route | Generated texture/animation → material → scene object |
+| Convert references to 3D | Local Hunyuan3D, including multi-view references | OBJ/material → prefab → dedicated preview scene |
+| Change code or scene behavior | Project-aware planner + C# specialist | Validated change set → compile → repair/rollback |
+
+Generated work is isolated under:
 
 ```text
 Assets/
-â”œâ”€â”€ AIEngineer/                  # Protected package tooling
-â””â”€â”€ AIEngineerGenerated/          # Editable generated games, UI, prefabs, effects, characters
+|-- AIEngineer/             # Installed package
+`-- AIEngineerGenerated/    # Editable generated assets and scenes
 ```
 
-The autonomous workflow protects the package itself. If a package-owned sample
-scene is open, it is copied to `Assets/AIEngineerGenerated` before it is edited.
+## Authorized source access
+
+The proprietary implementation is distributed as:
+
+```text
+Protected/AIEngineer-Protected-Source.rar
+```
+
+The archive contains:
+
+```text
+Source/Core/
+Source/LLM/
+UnityPackage/Editor/
+```
+
+Its file data and headers are encrypted. Authorized users must obtain the
+password privately, extract the archive into the repository root, and never
+commit the extracted folders. Full instructions are in
+[Second PC Setup](Docs/SECOND_PC_SETUP.md#2-unlock-the-protected-source).
 
 ## Quick start
 
-1. Import the Unity package.
-2. Open **AI Engineer â†’ Control Center**.
-3. Choose **Create**, **Analyze**, **Repair**, **Games**, or **Memory**.
-4. Describe the feature in Turkish or English; optionally select a reference image.
-5. Review the plan, then choose **Approve and apply autonomously**.
-6. Check compilation and Play Mode results; use **Undo last operation** if needed.
+```powershell
+git clone https://github.com/nihatburakcakir-dev/AIEngineer.git C:\AIEngineer
+Set-Location C:\AIEngineer
+```
+
+1. Unlock the protected source package.
+2. Install the Python backend and select the Unity project.
+3. Import or link `UnityPackage`.
+4. Install only the local asset/model providers you need.
+5. Open **AI Engineer → Control Center** in Unity.
+
+Use the single maintained guide:
+[Second PC Setup](Docs/SECOND_PC_SETUP.md).
+
+## Repository map
+
+```text
+AIEngineer/
+|-- Docs/                  # Setup, architecture, roadmap, and changelog
+|-- Protected/             # Encrypted proprietary implementation
+|-- Source/Server/         # Local orchestration service entry point
+|-- Tools/Workflows/       # Portable ComfyUI API workflows
+|-- UnityPackage/Runtime/  # Public Unity runtime contracts
+|-- ai_config.example.json # Safe configuration template
+`-- main.py                # Local entry point
+```
+
+## Safety model
+
+- Explicit project/workspace roots define the accessible filesystem scope.
+- High-risk operations can require confirmation.
+- API keys and browser credentials never enter project files.
+- Generated assets are constrained to approved Unity output folders.
+- Scene and file changes use backups, compilation checks, bounded repair, and
+  rollback.
+- A manual stop action can cancel the active autonomous workflow.
 
 ## Documentation
 
 | Document | Purpose |
-| --- | --- |
-| [v0.3.0 Release Notes](RELEASE_NOTES_v0.3.0.md) | New visual release overview, workflow diagrams, verification, and limitations. |
-| [Archived v0.3.0 Notes](Docs/RELEASE_NOTES_v0.3.0.md) | English archive of the original detailed release notes. |
-| [Changelog](Docs/CHANGELOG.md) | Release history. |
-| [Installation](UnityPackage/INSTALL.md) | Unity package installation. |
-| [Second PC Setup](Docs/SECOND_PC_SETUP.md) | Complete setup for the backend, Unity, Ollama, FLUX, LTX-Video, Hunyuan3D, browser providers, and optional UniRig. |
-| [Control Center Guide](UnityPackage/CONTROL_CENTER_KULLANIM_KILAVUZU.md) | Control Center workflow. |
-| [Model & Autonomy Guide](UnityPackage/MODEL_VE_OTONOM_KULLANIM.md) | Models, providers, review, and autonomous execution. |
+|---|---|
+| [Documentation index](Docs/README.md) | Canonical documentation map |
+| [Second PC Setup](Docs/SECOND_PC_SETUP.md) | Complete installation and provider setup |
+| [Technical Overview](Docs/TECHNICAL_OVERVIEW.md) | Architecture, routing, and safety boundaries |
+| [Roadmap](Docs/ROADMAP.md) | Completed capabilities and active rig/animation work |
+| [Changelog](Docs/CHANGELOG.md) | Release history |
+| [v0.3.1 Release Notes](RELEASE_NOTES_v0.3.1.md) | Visual asset generation milestone |
 
-## Release validation
+---
 
-Validation is performed internally before releases. The public repository is
-kept focused on the distributable package, setup documentation, and protected
-source archive.
+<div align="center">
 
-## Important boundaries
+**AI Engineer is being developed toward autonomous project understanding,
+production, repair, rigging, and animation inside one Unity workspace.**
 
-- Local LLaVA analyzes reference images; it does not generate raster images.
-- Complex flattened UI images may be used as backgrounds while editable Unity controls are created separately.
-- Model plans must pass project, API, scene, and asset validation before they run.
-- Qwen Code and Codex account workflows require active CLI sessions.
-
-## Local setup and large models
-
-See [Second PC Setup](Docs/SECOND_PC_SETUP.md) for reproducible installation
-steps.
-Model weights, virtual environments, browser sessions, and API keys are never
-stored in this repository.
+</div>

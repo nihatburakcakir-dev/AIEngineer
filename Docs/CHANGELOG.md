@@ -1,40 +1,40 @@
-﻿# CHANGELOG
+# Changelog
 
-## v0.3.0 - 2026-07-22
+## v0.3.x development — 2026-07-29
 
-- Added the transactional AI Engineer Control Center for Unity with Turkish and English UI.
-- Added local qwen3:30b planning and LLaVA reference-image analysis.
-- Added two-pass gameplay feature reasoning: architecture checklist followed by an executable change set.
-- Added project-grounded validation for real scene objects, public C# APIs and existing Unity assets.
-- Added autonomous compile, Play Mode validation, bounded repair and transaction rollback.
-- Added editable mobile entrance UI generation with model-selected reference layout, image fit and CTA placement.
-- Added generated game/character output isolation under `Assets/AIEngineerGenerated`.
-- Added Qwen Code and Codex account-provider integration with local-first operation.
-- Added reusable game, character, effect, prefab and prototype workflows plus updated installation documentation.
+- Replaced separate model-facing actions with one project prompt and structured
+  specialist orchestration.
+- Added local, browser-account, and API provider selection in Control Center.
+- Added approved workspace folders, project file browsing, live progress,
+  manual stop, Console monitoring, bounded repair, and history/rollback views.
+- Added ChatGPT-online/local-FLUX 2D routing, reference-preserving edits, and
+  Unity Sprite/prefab installation.
+- Added optional LTX animated-VFX workflow.
+- Added Hunyuan3D single/multi-view model generation and Unity preview scenes.
+- Added API settings for OpenRouter, Qwen, and an optional Meshy 3D credential
+  slot.
+- Protected proprietary implementation in an encrypted source archive.
+- Consolidated installation and architecture documentation.
+- Began local automatic-rigging research; full rigging and autonomous animation
+  remain in development.
 
-## v0.2.0 - 2026-07-14
+## v0.3.1 — Visual asset generation
 
-### Added
+- Added the bounded `generate_image` operation.
+- Added reference-aware image editing and automatic Unity import.
+- Added FLUX.2 Klein 4B ComfyUI workflows.
+- Added single-prompt planner, code, vision, and asset coordination.
+- Simplified Control Center around one production workflow.
 
-- Local Qwen3:8B integration
-- LLM Client
-- Workflow JSON parser
-- Workflow execution pipeline
-- Prompt Builder
-- Scene Export system
-- RequestModel
-- Unity Scene Database
-- Knowledge Engine
-- Brain architecture
-- Automatic Unity workflow execution
+## v0.3.0 — Transactional Unity automation
 
-### Improved
+- Added Turkish and English Control Center UI.
+- Added project-grounded planning for scene objects, C# APIs, and assets.
+- Added autonomous compilation, bounded repair, Play Mode validation, and
+  transaction rollback.
+- Added local Ollama operation and optional account/API provider paths.
 
-- Unity ↔ Python communication
-- Workflow reliability
-- Scene understanding foundation
-- Prompt generation
+## v0.2.0 — Workflow foundation
 
-### Result
-
-AI Engineer can now understand natural language commands and execute them inside Unity automatically.
+- Added the local LLM client, workflow parser, prompt builder, scene export,
+  knowledge engine, and Unity execution pipeline.
