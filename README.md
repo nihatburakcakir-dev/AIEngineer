@@ -67,13 +67,11 @@ scene is open, it is copied to `Assets/AIEngineerGenerated` before it is edited.
 | [Control Center Guide](UnityPackage/CONTROL_CENTER_KULLANIM_KILAVUZU.md) | Control Center workflow. |
 | [Model & Autonomy Guide](UnityPackage/MODEL_VE_OTONOM_KULLANIM.md) | Models, providers, review, and autonomous execution. |
 
-## Verification
+## Release validation
 
-```powershell
-python -m unittest test_autonomous_change_protocol.py test_package_delivery.py test_phase8_local_operation.py test_phase11_end_to_end.py
-```
-
-**v0.3.0 release result:** 55 tests passed.
+Validation is performed internally before releases. The public repository is
+kept focused on the distributable package, setup documentation, and protected
+source archive.
 
 ## Important boundaries
 
@@ -85,6 +83,6 @@ python -m unittest test_autonomous_change_protocol.py test_package_delivery.py t
 ## Local setup and large models
 
 See [Second PC Setup](Docs/SECOND_PC_SETUP.md) for reproducible installation
-steps and [Run Tests Locally](Docs/RUN_TESTS_LOCAL.md) for verification.
+steps.
 Model weights, virtual environments, browser sessions, and API keys are never
 stored in this repository.
