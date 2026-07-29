@@ -1,6 +1,16 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
 import sys
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 try:
     sys.stdout.reconfigure(
@@ -32,7 +42,7 @@ class Handler(BaseHTTPRequestHandler):
         # BaseHTTPRequestHandler writes successful access logs to stderr by
         # default. Unity interprets stderr as an error, so route HTTP access
         # information to stdout and reserve stderr for real exceptions.
-        print("[HTTP] " + (format % args))
+        logger.info("[HTTP] " + (format % args))
 
     def do_POST(self):
 
@@ -64,9 +74,9 @@ class Handler(BaseHTTPRequestHandler):
                     data["project"]
                 )
 
-            print("=" * 60)
-            print("UNITY REQUEST")
-            print("=" * 60)
+            _dbg("=" * 60)
+            _dbg("UNITY REQUEST")
+            _dbg("=" * 60)
 
             tasks = brain.think(
                 data["prompt"]
@@ -147,13 +157,13 @@ def run():
 
     )
 
-    print()
+    _dbg()
 
-    print("=" * 60)
-    print("AI ENGINE SERVER")
-    print("=" * 60)
-    print("Listening : http://127.0.0.1:8080")
-    print()
+    _dbg("=" * 60)
+    _dbg("AI ENGINE SERVER")
+    _dbg("=" * 60)
+    _dbg("Listening : http://127.0.0.1:8080")
+    _dbg()
 
     server.serve_forever()
 

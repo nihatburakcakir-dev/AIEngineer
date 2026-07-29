@@ -1,5 +1,15 @@
 from http.server import BaseHTTPRequestHandler, HTTPServer
 import json
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 from Source.Brain.brain import Brain
 from Source.Executor.executor import Executor, Command
@@ -19,20 +29,20 @@ class Handler(BaseHTTPRequestHandler):
 
         data = json.loads(body)
 
-        print("=" * 60)
-        print("UNITY DATA")
-        print("=" * 60)
-        print(json.dumps(data, indent=4, ensure_ascii=False))
+        _dbg("=" * 60)
+        _dbg("UNITY DATA")
+        _dbg("=" * 60)
+        _dbg(json.dumps(data, indent=4, ensure_ascii=False))
 
         action = brain.understand(
             text=data["prompt"],
         context=data
         )
 
-        print()
-        print("AI ACTION")
-        print("=" * 60)
-        print(action)
+        _dbg()
+        _dbg("AI ACTION")
+        _dbg("=" * 60)
+        _dbg(action)
 
         command = Command(
             action=action.action,
@@ -71,7 +81,7 @@ def run():
         Handler
     )
 
-    print("Server running...")
+    _dbg("Server running...")
 
     server.serve_forever()
 

@@ -1,5 +1,15 @@
 from Source.Knowledge.database import Database
 import os
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 class ProjectImporter:
 
@@ -50,15 +60,15 @@ class ProjectImporter:
 
         self.db.commit()
 
-        print()
+        _dbg()
 
-        print("="*60)
+        _dbg("="*60)
 
-        print("PROJECT IMPORT")
+        _dbg("PROJECT IMPORT")
 
-        print("="*60)
+        _dbg("="*60)
 
-        print(
+        _dbg(
 
             "Asset Count :",
 

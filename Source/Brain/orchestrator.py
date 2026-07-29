@@ -4,6 +4,16 @@ from Source.Brain.executor import Executor
 from Source.Brain.result import BrainResult
 
 from Source.Brain.Handlers.modify_variable import ModifyVariableHandler
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 
 class Orchestrator:
@@ -54,7 +64,7 @@ class Orchestrator:
 
         if handler is None:
 
-            print(
+            _dbg(
 
                 "No handler."
 

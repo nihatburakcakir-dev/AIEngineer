@@ -1,4 +1,14 @@
 from pathlib import Path
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 # Unity dokümanlarının bulunduğu klasör
 DOCS_PATH = Path(r"C:\AIEngineer\Documents\Unity\UnityDocumentation")
@@ -12,13 +22,13 @@ for file in DOCS_PATH.rglob("*"):
     if file.suffix.lower() in HTML_EXTENSIONS:
         html_files.append(file)
 
-print("=" * 50)
-print("Unity Documentation Scanner")
-print("=" * 50)
+_dbg("=" * 50)
+_dbg("Unity Documentation Scanner")
+_dbg("=" * 50)
 
-print(f"Toplam HTML dosyası : {len(html_files)}")
+_dbg(f"Toplam HTML dosyası : {len(html_files)}")
 
-print("\nİlk 20 dosya:\n")
+_dbg("\nİlk 20 dosya:\n")
 
 for file in html_files[:20]:
-    print(file.relative_to(DOCS_PATH))
+    _dbg(file.relative_to(DOCS_PATH))

@@ -1,5 +1,36 @@
 # ROADMAP PROGRESS
 
+## v0.3.3: Ses Sistemi
+
+**Durum: ILK GUVENLI DILIM TAMAMLANDI (28 Temmuz 2026)**
+
+- `assign_audio` change-set operasyonu eklendi. Model, projede gercekten bulunan `.wav`, `.mp3`, `.ogg`, `.aiff` veya `.aif` AudioClip varligini gercek bir Hierarchy hedefine baglayabilir.
+- Unity hedefteki `AudioSource` bileşenini yeniden kullanir veya eksikse ekler; `volume`, `spatialBlend`, `loop` ve `playOnAwake` ayarlarini sinirli ve dogrulanabilir bicimde uygular.
+- Ses islemi aktif sahne transaction snapshot'ina dahildir. Uygulama sonrasi AudioClip baglantisi ve AudioSource ayarlari dogrulanir.
+- Planlayici, efekt ile ses istendiginde `create_effect` ve `assign_audio` islemlerini ayni change-set icinde uretmeye yonlendirildi; olmayan bir ses dosyasi uydurmasi yasaklandi.
+- Regresyon: otonom protokol ve gorsel uretim paketinde 72/72 Python testi PASS.
+
+## v0.3.2: Animasyon Sistemi
+
+**Durum: TAMAMLANDI (24 Temmuz 2026)**
+
+- Unity-native animasyon change-set operasyonları eklendi: `create_animation_clip`, `create_animator_controller`, `create_animator_state`, `create_animator_transition` ve `assign_animation`.
+- `.anim` ve `.controller` varlıkları transaction snapshot kapsamına alınıyor; state/transition/controller bağlantıları yalnızca mevcut Unity varlıklarına uygulanıyor.
+- Doğrulama, state'in istenen AnimationClip'e bağlandığını ve hedef Animator'ın istenen RuntimeAnimatorController'ı kullandığını da kontrol eder. Desteklenmeyen Transform alanlarına animation curve yazma istekleri protokol tarafında reddedilir.
+- Regresyon: 63 Python testi geçti; Unity 6000.3.18f1 script derlemesi yeni hata vermeden tamamlandı.
+
+## v0.3.1: Gorsel Uretimi
+
+**Durum: TAMAMLANDI (23 Temmuz 2026)**
+
+- Ilk guvenli dilim tamamlandi: `Source/Core/AssetGeneration` altinda saglayicidan bagimsiz image-generation siniri kuruldu.
+- `ImageGenerationService`, sadece onceden onaylanmis change-set hedef yoluna yazilmis PNG sonucunu kabul eder; farkli hedef yol veya medya turu guvenli bicimde reddedilir.
+- `generate_image` operation kind'i acildi: PNG hedefi, boyut, import tipi ve generated-output klasoru Python tarafinda dogrulaniyor.
+- ComfyUI API workflow saglayicisi eklendi. Unity, uretimden once hedefi transaction'a snapshot'lar; basarisizlikta is geri alinir. Basarili PNG otomatik import edilir ve Sprite istenmisse alpha ile Sprite importer ayari uygulanir.
+- Kurulum gereksinimi: ComfyUI'den API-format workflow disari aktarilmali ve `ai_config.json` icindeki `comfyui_workflow_path` alanina yazilmalidir. Workflow, `$prompt`, `$width`, `$height` ve `$transparent` tokenlarini kullanabilir.
+- 2D uretim modeli yol haritasindaki kesin karara sabitlendi: `FLUX.2-klein-4B`. ComfyUI API workflow'undaki ilgili loader alaninda `$model` tokeni kullanilmalidir.
+- v0.3.1 tamamlandi: Referans gorselden image-to-image duzenleme, tek-prompt uzman orkestrasyonu, Control Center icinden drag-drop/Ctrl+V referans alma ve Flux.2 Klein 4B ile Unity Sprite import akisi eklendi.
+
 ## FAZ 11: Uctan Uca Akis
 
 **Durum: TAMAMLANDI (21 Temmuz 2026)**

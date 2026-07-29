@@ -1,5 +1,15 @@
 ﻿import json
 from pathlib import Path
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 from Source.Knowledge.database import Database
 from Source.Memory.learning_memory import LearningMemory
@@ -18,7 +28,7 @@ class ReflectionImporter:
 
         if not file_path.exists():
 
-            print("Reflection file not found.")
+            _dbg("Reflection file not found.")
 
             return
 
@@ -110,12 +120,12 @@ class ReflectionImporter:
 
         self.db.commit()
 
-        print()
-        print("=" * 60)
-        print("UNITY REFLECTION IMPORT")
-        print("=" * 60)
-        print("Imported :", count)
-        print()
+        _dbg()
+        _dbg("=" * 60)
+        _dbg("UNITY REFLECTION IMPORT")
+        _dbg("=" * 60)
+        _dbg("Imported :", count)
+        _dbg()
 
 
 class LearningMemoryImporter:

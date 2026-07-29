@@ -73,6 +73,24 @@ imports.txt
 ai_config.json
 .runtime/
 Tools/QwenCode/
+Models/
+Tools/Hunyuan3D-2.1/
+Tools/Hunyuan3D-2mv/
+Tools/RealESRGAN/
+Tools/ChatGPTBrowser/node_modules/
+*.safetensors
+*.ckpt
+*.pth
+
+# Proprietary implementation is distributed only in the encrypted source archive.
+# The local working copies remain available after extraction but must not be tracked.
+Source/Core/
+Source/LLM/
+UnityPackage/Editor/
+
+# Local ComfyUI runtime and downloaded model weights are installed separately.
+# The portable API workflow templates live in Tools/Workflows instead.
+Tools/ComfyUI/
 
 # Local Unity documentation/search corpus (about 1 GB; never publish)
 Documents/Unity/UnityDocumentation/
@@ -94,3 +112,7 @@ Source/Knowledge.zip
 
 Thumbs.db
 .DS_Store
+Tools/ComfyUI/models/
+Tools/ComfyUI/.venv/
+Tools/ComfyUI/models/*.safetensors
+tmp/*.unitypackage

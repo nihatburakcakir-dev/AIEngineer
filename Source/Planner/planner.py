@@ -1,13 +1,23 @@
 from Source.Planner.models import Task
+import logging
+
+logger = logging.getLogger(__name__)
+
+def _dbg(*args, **kwargs):
+    try:
+        logger.info(" ".join(str(a) for a in args))
+    except Exception:
+        pass
+    print(*args, **kwargs)
 
 
 class Planner:
 
     def plan(self, tasks):
 
-        print("=" * 60)
-        print("PLANNER")
-        print("=" * 60)
+        _dbg("=" * 60)
+        _dbg("PLANNER")
+        _dbg("=" * 60)
 
         if tasks is None:
 
@@ -21,7 +31,7 @@ class Planner:
                 "Workflow contains no task."
             )
 
-        print(
+        _dbg(
             "Task Count :",
             len(tasks)
         )

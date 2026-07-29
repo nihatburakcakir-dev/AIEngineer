@@ -26,6 +26,12 @@ namespace AIEngineer.Scene
         public Vector3Model rotation;
 
         public Vector3Model scale;
+
+        public Vector3Model boundsCenter;
+
+        public Vector3Model boundsSize;
+
+        public string spriteAssetPath;
     }
 
     [Serializable]
