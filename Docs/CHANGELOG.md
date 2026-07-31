@@ -1,5 +1,21 @@
 # Changelog
 
+## v0.3.x development — 2026-07-31
+
+- Added deterministic full-menu intent routing so a complete redesign cannot
+  collapse into a single button-restyle operation.
+- Added clean-background generation rules that retain requested characters and
+  scenery while removing baked HUD, labels, score, hearts, and fake controls.
+- Added real BAŞLA, AYARLAR, and KAPAT controls with editable labels, project
+  font assignment, click audio, gameplay-scene routing, and legacy Start-event
+  bridging.
+- Added generated-menu Canvas isolation so old gameplay HUD elements remain
+  hidden until gameplay begins.
+- Added offline Unity task recipes and a license-aware local VFX catalog with
+  render-pipeline compatibility guidance.
+- Expanded second-PC installation instructions for local models, browser
+  accounts, API providers, VFX sources, FLUX, LTX-Video, and Hunyuan3D.
+
 ## v0.3.x development — 2026-07-29
 
 - Replaced separate model-facing actions with one project prompt and structured

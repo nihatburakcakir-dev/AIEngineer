@@ -71,6 +71,19 @@ Unity-native animation operations are available. Fully automatic rigging and
 end-to-end animation for arbitrary generated meshes remain in development.
 UniRig is being evaluated for local skeleton generation and skin weighting.
 
+## Post-release reliability update
+
+- Complete UI requests now produce a clean reference-derived background and
+  separate editable Unity controls instead of baking or duplicating interface
+  elements inside the artwork.
+- Generated entrance menus hide legacy gameplay HUD canvases, route BAŞLA to
+  the real gameplay scene and existing start behavior, and add local button
+  audio feedback.
+- The offline Unity knowledge layer now provides task-specific contracts for
+  responsive UI, VFX, audio, physics, animation, and scene edits.
+- A local VFX catalog can be synchronized from approved free sources without
+  committing downloaded packages or model weights.
+
 ## Distribution
 
 The proprietary implementation is stored in the encrypted

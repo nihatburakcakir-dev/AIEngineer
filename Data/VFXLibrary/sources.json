@@ -1,0 +1,94 @@
+{
+  "schemaVersion": 1,
+  "sources": [
+    {
+      "id": "tinyplay-urp-shaders",
+      "name": "TinyPlay URP Shaders Collection",
+      "url": "https://github.com/TinyPlay/URPShadersCollection.git",
+      "webUrl": "https://github.com/TinyPlay/URPShadersCollection",
+      "license": "MIT",
+      "pipeline": "URP",
+      "enabled": true,
+      "tags": ["bubble", "force-field", "sci-fi", "plasma", "water", "fog", "shader"]
+    },
+    {
+      "id": "daniel-ilett-vfx-portal",
+      "name": "Daniel Ilett VFX Portal",
+      "url": "https://github.com/daniel-ilett/vfx-portal.git",
+      "webUrl": "https://github.com/daniel-ilett/vfx-portal",
+      "license": "MIT",
+      "pipeline": "URP",
+      "enabled": true,
+      "tags": ["portal", "magic", "particles", "vfx-graph"]
+    },
+    {
+      "id": "particle-effect-for-ugui",
+      "name": "Particle Effect For UGUI",
+      "url": "https://github.com/mob-sakai/ParticleEffectForUGUI.git",
+      "webUrl": "https://github.com/mob-sakai/ParticleEffectForUGUI",
+      "license": "MIT",
+      "pipeline": "URP",
+      "enabled": true,
+      "tags": ["ui", "canvas", "particle", "mask", "mobile"]
+    },
+    {
+      "id": "robert-k-gpu-particles",
+      "name": "Robert-K GPU Particles",
+      "url": "https://github.com/Robert-K/gpu-particles.git",
+      "webUrl": "https://github.com/Robert-K/gpu-particles",
+      "license": "MIT",
+      "pipeline": "Legacy",
+      "enabled": true,
+      "tags": ["gpu", "particles", "compute", "large-count"]
+    },
+    {
+      "id": "unity-vfx-graph-samples",
+      "name": "Unity Visual Effect Graph Samples",
+      "url": "https://github.com/Unity-Technologies/VisualEffectGraph-Samples.git",
+      "webUrl": "https://github.com/Unity-Technologies/VisualEffectGraph-Samples",
+      "license": "Unity Companion License and third-party notices",
+      "pipeline": "HDRP",
+      "enabled": false,
+      "estimatedSizeMB": 2065,
+      "tags": ["official", "fire", "smoke", "portal", "trails", "vfx-graph"],
+      "note": "Large optional source. Review LICENSE.md and LICENSE-3rdParty.md before enabling."
+    },
+    {
+      "id": "kenney-particle-pack",
+      "name": "Kenney Particle Pack",
+      "url": "https://opengameart.org/sites/default/files/kenney_particlePack.zip",
+      "webUrl": "https://opengameart.org/content/particle-pack-80-sprites",
+      "sourceType": "zip",
+      "license": "CC0-1.0",
+      "pipeline": "Any",
+      "enabled": true,
+      "tags": ["fire", "smoke", "magic", "hearts", "sparks", "electricity", "particle", "texture"]
+    },
+    {
+      "id": "codemanu-free-vfx",
+      "name": "CodeManu Free VFX Asset Pack",
+      "url": "https://opengameart.org/sites/default/files/vfx_free_pack.zip",
+      "webUrl": "https://opengameart.org/content/free-vfx-asset-pack",
+      "sourceType": "zip",
+      "license": "CC0-1.0",
+      "pipeline": "Any",
+      "enabled": true,
+      "tags": ["explosion", "fantasy", "pixel-art", "spritesheet", "fire", "magic"]
+    },
+    {
+      "id": "para-animated-particles",
+      "name": "Para Animated Particle Effects",
+      "url": "https://opengameart.org/sites/default/files/para_CC0_particlefx-1.zip",
+      "webUrl": "https://opengameart.org/content/animated-particle-effects-1",
+      "sourceType": "zip",
+      "license": "CC0-1.0",
+      "pipeline": "Any",
+      "enabled": true,
+      "tags": ["magic", "smoke", "fire", "flame", "spritesheet", "particle"]
+    }
+  ],
+  "assetStore": {
+    "catalogUrl": "https://assetstore.unity.com/vfx/particles?free=true",
+    "note": "Asset Store packages require the user's Unity account and remain governed by the Standard Unity Asset Store EULA. They are catalog links, not redistributable source downloads."
+  }
+}

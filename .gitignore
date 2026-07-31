@@ -91,6 +91,7 @@ UnityPackage/Editor/
 # Local ComfyUI runtime and downloaded model weights are installed separately.
 # The portable API workflow templates live in Tools/Workflows instead.
 Tools/ComfyUI/
+Tools/VFXLibrary/
 
 # Local Unity documentation/search corpus (about 1 GB; never publish)
 Documents/Unity/UnityDocumentation/
@@ -98,6 +99,11 @@ Documents/Unity/UnityDocumentation/
 # Generated inspection/test artifacts
 tmp/
 Data/
+!Data/
+Data/*
+!Data/VFXLibrary/
+Data/VFXLibrary/*
+!Data/VFXLibrary/sources.json
 _csctest/
 _tmp*.py
 _all_assets.txt

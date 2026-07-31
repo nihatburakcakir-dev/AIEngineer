@@ -6,6 +6,7 @@ This directory contains the maintained product documentation.
 |---|---|
 | [Second PC Setup](SECOND_PC_SETUP.md) | Protected-source extraction, Unity, Python, local models, ComfyUI, FLUX, LTX, Hunyuan3D, browser accounts, APIs, and rigging research |
 | [Technical Overview](TECHNICAL_OVERVIEW.md) | Architecture, model communication, providers, project access, safety, and distribution |
+| [Local VFX Library](VFX_LIBRARY.md) | License-aware effect sources, catalog synchronization, and render-pipeline rules |
 | [Roadmap](ROADMAP.md) | Current capabilities and active rigging/animation milestones |
 | [Changelog](CHANGELOG.md) | Release history |
 

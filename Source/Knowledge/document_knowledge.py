@@ -33,6 +33,79 @@ TURKISH_UNITY_TERMS = {
     "dokunmatik": "touch input system",
 }
 
+UNITY_TASK_RECIPES = {
+    "responsive_ui": {
+        "keywords": {"mobil", "mobile", "canvas", "ekran", "responsive", "safe area", "tasmasin"},
+        "documentation_query": "CanvasScaler RectTransform anchors Screen.safeArea",
+        "operations": ["set_property"],
+        "rules": [
+            "Modify the existing Canvas and RectTransforms; do not create a replacement application or scene.",
+            "Use CanvasScaler ScaleWithScreenSize with the requested reference resolution and MatchWidthOrHeight.",
+            "Preserve anchors and offsets unless the request explicitly asks for a layout redesign.",
+            "Use Screen.safeArea through one focused runtime component only when notches/cutouts must be handled.",
+        ],
+    },
+    "runtime_button": {
+        "keywords": {"buton", "button", "onclick", "tiklandiginda", "basildiginda"},
+        "documentation_query": "Button.onClick UnityEvent AddListener",
+        "operations": ["write_text", "add_component", "set_property"],
+        "rules": [
+            "Attach one concise runtime adapter to a real scene GameObject.",
+            "Bind the real Button.onClick event; a prefab or animation asset alone is not executable wiring.",
+            "Keep one-shot and loop semantics exactly as requested.",
+        ],
+    },
+    "particle_vfx": {
+        "keywords": {"efekt", "vfx", "particle", "parcacik", "patlama", "yildirim", "ruzgar", "duman", "ates"},
+        "documentation_query": "ParticleSystem MainModule EmissionModule ShapeModule renderer material",
+        "operations": ["create_effect", "create_prefab", "instantiate_prefab"],
+        "rules": [
+            "Use the active render pipeline and a compatible particle material; pink output is a validation failure.",
+            "Stop and clear a playing ParticleSystem before changing duration or structural modules.",
+            "All VelocityOverLifetime axis curves must use compatible curve modes.",
+            "Respect exclusions literally; never add smoke, fire, audio or unrelated particles when excluded.",
+        ],
+    },
+    "audio": {
+        "keywords": {"ses", "audio", "sound", "muzik", "music"},
+        "documentation_query": "AudioSource PlayOneShot AudioClip",
+        "operations": ["assign_audio"],
+        "rules": [
+            "Use an AudioClip path that exists in project context; never invent an asset path.",
+            "Bind AudioSource to a real scene target and preserve loop, playOnAwake, volume and spatialBlend.",
+        ],
+    },
+    "physics": {
+        "keywords": {"fizik", "physics", "rigidbody", "collider", "carpis", "hiz", "force"},
+        "documentation_query": "Rigidbody Collider FixedUpdate collision",
+        "operations": ["replace_text", "set_property"],
+        "rules": [
+            "Use Rigidbody APIs from FixedUpdate for dynamic motion.",
+            "Inspect existing colliders, layers, triggers and project scripts before changing physics behavior.",
+            "For code edits use an exact supplied search block; otherwise create a focused adapter instead of guessing.",
+        ],
+    },
+    "animation": {
+        "keywords": {"animasyon", "animation", "animator", "rig", "hareket"},
+        "documentation_query": "Animator AnimationClip RuntimeAnimatorController",
+        "operations": ["create_animation_clip", "create_animator_controller", "assign_animation"],
+        "rules": [
+            "Create and wire the clip/controller; an unassigned animation asset is incomplete.",
+            "Use real scene or prefab targets and preserve requested loop and trigger behavior.",
+        ],
+    },
+    "scene_edit": {
+        "keywords": {"sahne", "scene", "gameobject", "nesne", "component", "bilesen", "prefab"},
+        "documentation_query": "GameObject component prefab scene AssetDatabase",
+        "operations": ["create_game_object", "add_component", "set_property", "instantiate_prefab", "save_scene"],
+        "rules": [
+            "Scene targetPath is a Hierarchy path, never an Assets path or scene file path.",
+            "Prefab and material assets are modified through their dedicated operations, not scene-object operations.",
+            "Save the existing scene after scene mutations; do not create a new scene unless explicitly requested.",
+        ],
+    },
+}
+
 
 class DocumentKnowledge:
     """
@@ -192,3 +265,32 @@ class DocumentKnowledge:
             })
 
         return results
+
+    def task_guidance(self, text, max_recipes=4):
+        """Return compact operation contracts backed by the offline Unity docs."""
+        normalized = self._normalize_search_text(text)
+        tokens = set(TOKEN_RE.findall(normalized))
+        matches = []
+        for name, recipe in UNITY_TASK_RECIPES.items():
+            score = 0
+            for keyword in recipe["keywords"]:
+                normalized_keyword = self._normalize_search_text(keyword)
+                if " " in normalized_keyword:
+                    score += 4 if normalized_keyword in normalized else 0
+                elif any(token.startswith(normalized_keyword) or normalized_keyword.startswith(token) for token in tokens):
+                    score += 2
+            if score <= 0:
+                continue
+            docs = self.search(recipe["documentation_query"], limit=2)
+            matches.append({
+                "task": name,
+                "score": score,
+                "recommended_operations": list(recipe["operations"]),
+                "rules": list(recipe["rules"]),
+                "documentation_sources": [
+                    {"name": item["name"], "section": item["section"], "path": str(item["path"])}
+                    for item in docs
+                ],
+            })
+        matches.sort(key=lambda item: (-item["score"], item["task"]))
+        return matches[:max_recipes]

@@ -110,6 +110,37 @@ Access is bounded by:
 | 3D | Generate mesh, import material/texture, create prefab and preview scene |
 | Reliability | Compile monitoring, Console capture, bounded repair, rollback |
 
+## Deterministic menu production
+
+Full-menu requests use a constrained production route instead of treating the
+reference image as a finished interface:
+
+```mermaid
+flowchart LR
+    R["Reference and instruction"] --> B["Generate a clean background"]
+    B --> C["Create real Unity controls"]
+    C --> I["Isolate legacy HUD and menu objects"]
+    I --> W["Bridge the new Start control to gameplay"]
+    W --> V["Compile and validate the gameplay scene"]
+```
+
+Button labels remain Unity text, interactive controls remain Unity `Button`
+objects, and decorative text or controls baked into a generated background are
+explicitly excluded. Generated menus can bridge to an existing legacy Start
+button while hiding the previous menu overlay, avoiding duplicate controls and
+preserving established gameplay wiring.
+
+## Offline Unity and VFX knowledge
+
+Common Unity tasks are backed by deterministic local recipes before a model is
+asked to invent an operation. The knowledge layer covers responsive Canvas
+configuration, UI wiring, scene transitions, particle-system constraints,
+render-pipeline material compatibility, and other recurring editor operations.
+
+The optional local VFX catalog indexes user-installed effect packages without
+committing third-party binaries. Its source manifest and installation workflow
+are documented in [Local VFX Library](VFX_LIBRARY.md).
+
 ## Asset routing
 
 ```mermaid

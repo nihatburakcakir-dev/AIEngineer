@@ -38,6 +38,21 @@ older phase-by-phase prototype.
 | **Autonomous repair** | Watches compilation and Console errors, attempts bounded repairs, revalidates, and rolls back unsafe results. |
 | **Rigging and animation** | Unity-native animation operations are available; fully automatic mesh rigging and end-to-end animation are **actively being developed**. |
 
+### Latest development update — 31 July 2026
+
+- Complete menu redesign requests now regenerate clean environment art before
+  creating editable Unity controls. Reference characters and scenery are kept,
+  while baked HUD, score, hearts, labels, watermarks, and fake button plaques
+  are removed from the generated background.
+- Generated menus use real **BAŞLA**, **AYARLAR**, and **KAPAT** buttons with a
+  project font, click feedback, gameplay-scene routing, legacy-start bridging,
+  and automatic isolation from an older gameplay HUD.
+- The project-aware intent layer now includes offline Unity task recipes for
+  responsive UI, runtime buttons, VFX, audio, physics, animation, and scene
+  editing.
+- A license-aware local VFX catalog can index approved free reference packs and
+  reject render-pipeline-incompatible or pink-material output.
+
 ## One prompt, coordinated specialists
 
 AI Engineer does not expose a separate production button for every model.
@@ -95,6 +110,7 @@ not claim a fine-tuned adapter that is not actually present.
 | Create an animated visual effect | Unity-native effect or local LTX/ComfyUI route | Generated texture/animation → material → scene object |
 | Convert references to 3D | Local Hunyuan3D, including multi-view references | OBJ/material → prefab → dedicated preview scene |
 | Change code or scene behavior | Project-aware planner + C# specialist | Validated change set → compile → repair/rollback |
+| Redesign a complete menu | Clean reference-derived background + deterministic Unity UI builder | Editable buttons, labels, audio, settings panel, and gameplay wiring |
 
 Generated work is isolated under:
 
@@ -130,6 +146,13 @@ commit the extracted folders. Full instructions are in
 ```powershell
 git clone https://github.com/nihatburakcakir-dev/AIEngineer.git C:\AIEngineer
 Set-Location C:\AIEngineer
+```
+
+For an existing checkout:
+
+```powershell
+Set-Location C:\AIEngineer
+git pull --ff-only
 ```
 
 1. Unlock the protected source package.
@@ -171,6 +194,7 @@ AIEngineer/
 | [Documentation index](Docs/README.md) | Canonical documentation map |
 | [Second PC Setup](Docs/SECOND_PC_SETUP.md) | Complete installation and provider setup |
 | [Technical Overview](Docs/TECHNICAL_OVERVIEW.md) | Architecture, routing, and safety boundaries |
+| [Local VFX Library](Docs/VFX_LIBRARY.md) | Approved free VFX sources, catalog refresh, and render-pipeline safety |
 | [Roadmap](Docs/ROADMAP.md) | Completed capabilities and active rig/animation work |
 | [Changelog](Docs/CHANGELOG.md) | Release history |
 | [v0.3.1 Release Notes](RELEASE_NOTES_v0.3.1.md) | Visual asset generation milestone |

@@ -19,6 +19,20 @@
 Model weights, virtual environments, API keys, browser profiles, and extracted
 proprietary source must remain local.
 
+### Choose an installation profile
+
+| Profile | Install |
+|---|---|
+| **Core / API** | Unity, Python backend, protected source, and one API key |
+| **Local coding** | Core + Ollama + `qwen2.5-coder:14b` |
+| **Local 2D** | Local coding + ComfyUI + FLUX.2 Klein 4B |
+| **Local VFX** | Local 2D + approved VFX catalog; LTX-Video is optional |
+| **Local 3D** | Core + Hunyuan3D; multi-view references are recommended |
+| **Full workstation** | All providers required by the current project |
+
+You do not need every model on every computer. The provider router uses only
+the roles enabled in `ai_config.json` and the mode selected in Control Center.
+
 ## 1. Install the base software
 
 Install:
@@ -50,6 +64,18 @@ Clone the current default branch:
 git clone https://github.com/nihatburakcakir-dev/AIEngineer.git C:\AIEngineer
 Set-Location C:\AIEngineer
 ```
+
+Update an existing installation without replacing machine-local models or
+credentials:
+
+```powershell
+Set-Location C:\AIEngineer
+git pull --ff-only
+```
+
+After an update, extract the protected archive again because the public Git
+checkout intentionally does not contain `Source\Core`, `Source\LLM`, or
+`UnityPackage\Editor`.
 
 ## 2. Unlock the protected source
 
@@ -157,11 +183,17 @@ Python:        C:\AIEngineer\.venv\Scripts\python.exe
 
 ## 5. Install local specialist models
 
-AI Engineer routes roles independently. Install only the roles you intend to
-run locally:
+AI Engineer routes roles independently. Start with the practical local coding
+model:
 
 ```powershell
 ollama pull qwen2.5-coder:14b
+```
+
+Add larger specialists only when the computer has enough RAM/VRAM and the
+selected configuration actually uses them:
+
+```powershell
 ollama pull qwen3-vl:30b
 ollama pull qwen3.6:35b
 ollama pull qwen3-coder:30b
@@ -250,7 +282,28 @@ Tools\Workflows\ltx-vfx-i2v-api.json
 
 Set `comfyui_vfx_workflow_path` in `ai_config.json` to that file.
 
-## 8. Install Hunyuan3D
+## 8. Install the local VFX reference catalog
+
+The catalog downloads approved free reference projects and sprite packs into
+the ignored `Tools\VFXLibrary` directory. Licenses and searchable metadata are
+kept in the generated local index.
+
+```powershell
+Set-Location C:\AIEngineer
+py -3.11 .\scripts\sync_vfx_library.py --download --update
+```
+
+The official Unity VFX Graph sample project is large and remains opt-in:
+
+```powershell
+py -3.11 .\scripts\sync_vfx_library.py --download --include-large
+```
+
+Open [Local VFX Library](VFX_LIBRARY.md) before copying examples into a Unity
+project. The executor must match the active Built-in/URP/HDRP pipeline and
+repair unsupported materials instead of accepting pink output.
+
+## 9. Install Hunyuan3D
 
 ```powershell
 Set-Location C:\AIEngineer\Tools
@@ -271,7 +324,7 @@ Model caches belong under local `Models\` or the provider cache and must not be
 committed. Front, left, right, and rear references can be supplied together for
 multi-view reconstruction.
 
-## 9. Configure browser accounts
+## 10. Configure browser accounts
 
 Install the browser bridge:
 
@@ -288,7 +341,19 @@ is completed on the provider's own page.
 The automated image bridge currently uses ChatGPT. Other browser providers may
 be used only where their selected route is implemented.
 
-## 10. Configure API providers
+| Provider | Local installation | Connection method | Current boundary |
+|---|---|---|---|
+| ChatGPT | No model download | Sign in through the isolated browser profile | Planning surface and implemented image bridge |
+| Gemini | No model download | Sign in through its provider page | Browser conversation surface; adapter-dependent execution |
+| Claude | No model download | Sign in through its provider page | Browser conversation surface; adapter-dependent execution |
+| Grok | No model download | Sign in through its provider page | Browser conversation surface; adapter-dependent execution |
+| Qwen | No model download for browser mode | Sign in through its provider page | Browser surface; local/API Qwen routes are configured separately |
+
+Keep one conversation/profile per provider instead of opening a new chat for
+every prompt. Login state belongs to the local browser profile and must never
+be copied into Git.
+
+## 11. Configure API providers
 
 The current settings surface supports:
 
@@ -308,7 +373,16 @@ Restart Unity after changing persistent environment variables. A saved Meshy
 key does not by itself enable a Meshy execution route; the local Hunyuan3D path
 is the current implemented 3D provider.
 
-## 11. Rigging research environment
+Provider selection in Control Center is explicit:
+
+- **Local Model** uses configured Ollama/ComfyUI/Hunyuan routes.
+- **Browser** uses the selected signed-in provider profile.
+- **API** reads the selected provider key from the environment.
+
+Never paste an API key into a Unity scene, prompt, JSON committed to Git, or
+the protected archive.
+
+## 12. Rigging research environment
 
 Fully automatic rigging is under active development. The current research path
 uses WSL2 and UniRig; it is not yet a production requirement.
@@ -339,7 +413,7 @@ The target pipeline is:
 Do not describe arbitrary-mesh rigging as complete until the full acceptance
 loop passes.
 
-## 12. Final verification
+## 13. Final verification
 
 Confirm:
 
@@ -347,6 +421,7 @@ Confirm:
 Invoke-RestMethod http://127.0.0.1:8080/ready
 Invoke-RestMethod http://127.0.0.1:8188/system_stats
 ollama list
+py -3.11 .\scripts\sync_vfx_library.py --clean-index
 ```
 
 In Unity:
@@ -370,6 +445,7 @@ Tools\ComfyUI\
 Tools\Hunyuan3D-2.1\
 Tools\Hunyuan3D-2mv\
 Tools\ChatGPTBrowser\node_modules\
+Tools\VFXLibrary\
 Source\Core\
 Source\LLM\
 UnityPackage\Editor\
