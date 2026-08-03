@@ -73,6 +73,14 @@ UniRig is being evaluated for local skeleton generation and skin weighting.
 
 ## Post-release reliability update
 
+- Focused button edits now preserve the existing background and route layout,
+  colour, and full-menu restyling requests to separate deterministic handlers.
+- Generated plaque layers inherit later colour changes, so a requested blue
+  button is visibly blue rather than being hidden beneath an opaque dark face.
+- Unity `Image` and `RawImage` bounds are exported for reference-grounded scene
+  reasoning, reducing false matches against unrelated gameplay objects.
+- Multi-region visual requests can produce one bounded operation per detected
+  reference region.
 - Complete UI requests now produce a clean reference-derived background and
   separate editable Unity controls instead of baking or duplicating interface
   elements inside the artwork.

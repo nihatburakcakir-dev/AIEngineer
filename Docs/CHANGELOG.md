@@ -1,5 +1,20 @@
 # Changelog
 
+## v0.3.x development — 2026-08-03
+
+- Hardened focused UI intent routing: background-preserving button edits no
+  longer rebuild the full menu, while position requests target the real Button
+  and RectTransform instead of every control.
+- Added Unity UI visual bounds export for `Image` and `RawImage` objects so
+  reference-grounded effects resolve backdrop regions instead of unrelated
+  gameplay objects.
+- Added multi-region visual effect planning for requests such as applying the
+  same pulse to every matching crystal in a reference.
+- Synchronized generated plaque layers when a button colour changes, ensuring
+  opaque carved-metal children cannot hide the requested colour.
+- Expanded the regression suite to 28 focused checks and a 15-case live HTTP
+  prompt matrix covering VFX, UI, code, scene, 2D, and 3D routing.
+
 ## v0.3.x development — 2026-07-31
 
 - Added deterministic full-menu intent routing so a complete redesign cannot
