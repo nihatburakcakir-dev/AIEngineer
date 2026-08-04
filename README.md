@@ -7,6 +7,7 @@
 [![Unity](https://img.shields.io/badge/Unity-6000.x-111111?logo=unity)](https://unity.com/)
 [![Platform](https://img.shields.io/badge/Platform-Windows-0078D4?logo=windows)](Docs/SECOND_PC_SETUP.md)
 [![Runtime](https://img.shields.io/badge/Runtime-Local--first-20C997)](Docs/TECHNICAL_OVERVIEW.md)
+[![Intent LoRA](https://img.shields.io/badge/Intent%20LoRA-Bilingual%20Unity%20v5-8A2BE2)](#lora-status)
 [![Build](https://img.shields.io/badge/Build-v0.3.x%20Development-6F42C1)](RELEASE_NOTES_v0.3.1.md)
 [![Source](https://img.shields.io/badge/Source-Protected-E67E22)](#authorized-source-access)
 
@@ -32,6 +33,7 @@ older phase-by-phase prototype.
 | **Unified Control Center** | Ask, plan, or apply from one prompt with live workflow progress, manual stop, and safe rollback. |
 | **Project awareness** | Reads approved Unity projects and workspace folders, scene hierarchy, scripts, prefabs, assets, render pipeline, and Console errors. |
 | **Multi-model orchestration** | Routes one request through planning, code, vision, asset, and validation specialists using structured handoffs. |
+| **Bilingual Intent LoRA** | Optional locally trained `ai-engineer-intent:v5` adapter understands Turkish and English Unity requests, preserves exclusions and targets, and routes them to the appropriate specialist. |
 | **Provider choice** | Switch between local models, signed-in browser accounts, and API providers without changing the prompt workflow. |
 | **2D and VFX** | Reference-aware image editing, Sprite/prefab creation, Unity-native effects, FLUX generation, and LTX-assisted animated VFX. |
 | **3D** | Single-image or multi-view Hunyuan3D generation with Unity material, prefab, and preview-scene installation. |
