@@ -27,6 +27,7 @@
   "orchestration_enabled": true,
   "model_routes": {
     "chat": "qwen3.6:35b",
+    "intent_analysis": "qwen2.5-coder:7b",
     "planning": "qwen3.6:35b",
     "feature_analysis": "qwen3.6:35b",
     "plan_critique": "qwen3.6:35b",

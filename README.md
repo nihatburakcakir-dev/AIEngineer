@@ -97,10 +97,12 @@ without changing the Control Center workflow.
 
 ### LoRA status
 
-No project-specific LoRA is bundled, trained, or required in the current
-pipeline. The shipped configuration uses base checkpoints and deterministic
-workflow templates. ComfyUI can support a LoRA later, but the repository does
-not claim a fine-tuned adapter that is not actually present.
+An optional bilingual Unity intent LoRA has been trained locally and can be
+served through Ollama as `ai-engineer-intent:v5`. It classifies the request and
+preserves scope, language, targets, and exclusions before the planning model
+runs. Model weights are never committed; the repository includes reproducible
+dataset, QLoRA training, and evaluation tools, while a base-model fallback
+keeps second-PC setup portable.
 
 ## Asset pipelines
 

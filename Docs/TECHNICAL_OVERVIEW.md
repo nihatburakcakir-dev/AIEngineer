@@ -156,8 +156,11 @@ flowchart LR
 
 ## LoRA policy
 
-No project-specific LoRA is currently trained, bundled, or loaded by the
-tracked workflows. The project uses base checkpoints. A future LoRA must be:
+The current development workstation can route intent extraction through the
+locally trained `ai-engineer-intent:v5` QLoRA model. It is deliberately bounded
+to structured Turkish/English Unity intent; planning and C# generation remain
+separate roles. The adapter weights are not bundled or tracked. Any trained
+adapter must be:
 
 1. documented with its base model and license;
 2. stored outside Git;

@@ -208,9 +208,43 @@ Suggested roles:
 | Planning and project reasoning | `qwen3.6:35b` |
 | Visual grounding | `qwen3-vl:30b` |
 | Heavy repair/refactoring | `qwen3-coder:30b` |
+| Fast bilingual intent extraction | `ai-engineer-intent:v5` (optional local adapter) |
 
 Large models are optional. Update `model_routes` in `ai_config.json` when a
 smaller local model is preferred.
+
+### Intent model on a second PC
+
+The trained adapter weights are intentionally not stored on GitHub. For an
+immediate portable installation, use the base fallback:
+
+```powershell
+ollama pull qwen2.5-coder:7b
+```
+
+Then set:
+
+```json
+"intent_analysis": "qwen2.5-coder:7b"
+```
+
+To reproduce the optional local adapter, install the training requirements and
+run the reviewed pipeline on a CUDA-capable machine:
+
+```powershell
+Set-Location C:\AIEngineer
+py -3.11 -m venv .venv-intent
+.\.venv-intent\Scripts\python.exe -m pip install -r requirements-intent-training.txt
+.\.venv-intent\Scripts\python.exe scripts\prepare_intent_training_data.py
+.\.venv-intent\Scripts\python.exe scripts\train_intent_qlora.py
+```
+
+Do not copy API keys, browser profiles, raw private conversations, model
+weights, or `.venv-intent` into Git. Evaluate the adapter before routing Unity:
+
+```powershell
+.\.venv-intent\Scripts\python.exe scripts\evaluate_intent_adapter.py
+```
 
 ## 6. Install ComfyUI and FLUX
 

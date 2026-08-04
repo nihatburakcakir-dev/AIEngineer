@@ -38,6 +38,16 @@ flowchart LR
 - A dedicated Meshy key slot prepares optional cloud-3D integration; local
   Hunyuan3D is the implemented 3D route.
 
+### Bilingual Unity intent specialist
+
+- An optional local QLoRA intent adapter was trained on reviewed Turkish and
+  English Unity requests and is exposed as `ai-engineer-intent:v5` in Ollama.
+- The intent specialist only extracts structured meaning; the larger planning
+  and code models still inspect the live Unity project and produce executable
+  change sets.
+- Training weights are intentionally excluded from Git. Reproducible dataset,
+  translation, training, and evaluation scripts are included.
+
 ### 2D and animated VFX
 
 - FLUX.2 Klein 4B generates and edits local 2D assets through ComfyUI.
@@ -46,7 +56,8 @@ flowchart LR
 - Generated images are imported as Unity textures or Sprites and can be wired
   into prefabs.
 - LTX-Video provides an optional animated VFX workflow.
-- No custom LoRA is bundled in this release.
+- No model weights are bundled in this release. The optional intent LoRA can be
+  trained locally; base-model fallback remains supported.
 
 ### Multi-view 3D
 
@@ -91,6 +102,10 @@ UniRig is being evaluated for local skeleton generation and skin weighting.
   responsive UI, VFX, audio, physics, animation, and scene edits.
 - A local VFX catalog can be synchronized from approved free sources without
   committing downloaded packages or model weights.
+- HUD overflow requests now target the real score and heart RectTransforms,
+  while component/path mix-ups are repaired before strict validation.
+- Inconclusive visual validation can no longer mark a job complete; it enters
+  bounded repair or rollback instead.
 
 ## Distribution
 

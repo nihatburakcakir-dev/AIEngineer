@@ -36,6 +36,7 @@ from Source.Core.AssetGeneration import (
     ResilientImageProvider,
 )
 from Source.Core.Vision.vision_client import VisionClient
+from Source.Core.Vision.visual_change_validator import VisualChangeValidator
 from Source.Core.Models.change_protocol import ALLOWED_KINDS, PROTOCOL, ProtocolError
 from Source.Core.Planner.autonomous_change_planner import AutonomousChangePlanner
 from Source.Knowledge.importer import Importer
@@ -89,6 +90,7 @@ class Handler(BaseHTTPRequestHandler):
                 "localFirst": True,
                 "modelModes": ["local", "qwen_code", "codex", "cloud-opt-in"],
                 "vision": ["local", "qwen-code-uses-local-vision", "codex-uses-local-vision", "cloud-opt-in"],
+                "visualValidation": "background-before-after-game-view",
             })
             return
         self._json(404, {"error": "not_found", "message": "Unknown endpoint."})
@@ -101,6 +103,15 @@ class Handler(BaseHTTPRequestHandler):
                 return
             if self.path == "/v1/repair":
                 self._json(200, planner().repair(data).to_dict())
+                return
+            if self.path == "/v1/validate-visual":
+                result = VisualChangeValidator().validate(
+                    data.get("prompt", ""),
+                    data.get("beforeImagePath", ""),
+                    data.get("afterImagePath", ""),
+                    data.get("operations", []),
+                )
+                self._json(200, result.to_dict())
                 return
             if self.path == "/v1/assets/image":
                 self._generate_image(data)

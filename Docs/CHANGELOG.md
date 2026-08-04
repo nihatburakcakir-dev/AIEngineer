@@ -1,5 +1,22 @@
 # Changelog
 
+## v0.3.x development — 2026-08-04
+
+- Added the optional `ai-engineer-intent:v5` bilingual intent specialist,
+  trained locally on reviewed Turkish/English Unity requests. Model weights
+  remain outside Git; public dataset preparation, evaluation, and QLoRA tools
+  are included for reproducible local training.
+- Added strict scene-operation normalization so Unity component names such as
+  `RectTransform` and `CanvasScaler` cannot be mistaken for Hierarchy paths.
+- Added deterministic HUD screen fitting for real score text and numbered
+  heart/life Images, including CanvasScaler configuration and safe top anchors.
+- Fixed HUD targeting to edit visible leaf controls (`Skor`, `can1`–`can3`)
+  instead of moving their manager or root Canvas objects.
+- Tightened visual acceptance: an inconclusive before/after comparison no
+  longer reports success and instead enters repair or safe rollback.
+- Expanded the focused regression suite to 30 checks and verified the exact
+  Turkish HUD-overflow request through the live HTTP planning endpoint.
+
 ## v0.3.x development — 2026-08-03
 
 - Hardened focused UI intent routing: background-preserving button edits no
